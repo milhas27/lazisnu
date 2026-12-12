@@ -7,12 +7,19 @@ import {
   TiktokIcon,
   YoutubeIcon,
 } from "@/components/ui/icons";
+import Link from "next/link";
 import {
+  navigation,
   organizationContact,
   siteConfig,
   socialLinks,
   type SocialKey,
 } from "@/lib/site-config";
+
+const footerLinks = [
+  { label: "Beranda", href: "/" },
+  ...navigation.flatMap((item) => (item.children ? item.children : [{ label: item.label, href: item.href }])),
+];
 import { BrandLogo } from "./BrandLogo";
 
 const socialItems: { key: SocialKey; label: string; Icon: typeof FacebookIcon }[] = [
@@ -40,7 +47,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-brand-edge bg-brand-deep text-white">
       <div className="mx-auto max-w-[1280px] px-5 pt-12 md:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <section className="space-y-5">
             <div className="flex items-center gap-4">
               <BrandLogo className="h-[69px] w-[132px] shrink-0 rounded-lg border-white/60 text-white" />
@@ -55,6 +62,21 @@ export function SiteFooter() {
               Lembaga Amil Zakat, Infak, dan Sedekah Nahdlatul Ulama Kabupaten Pati yang
               berkhidmat mengelola dana ZISWAF secara amanah, profesional, dan transparan.
             </p>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="border-b border-brand-edge pb-2 text-base font-bold">
+              Menu
+            </h2>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-brand-soft">
+              {footerLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-white">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section className="space-y-4">

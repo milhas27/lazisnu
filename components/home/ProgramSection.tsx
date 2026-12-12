@@ -1,12 +1,6 @@
+import { programs } from "@/lib/programs/data";
 import { ProgramCard } from "./ProgramCard";
 import { SectionHeading } from "./SectionHeading";
-
-const programs = Array.from({ length: 5 }, (_, index) => ({
-  imageLabel: `Placeholder gambar program ${index + 1}`,
-  title: `Nama Program Strategis ${index + 1}`,
-  description: "Deskripsi program menunggu data resmi dari LAZISNU Kabupaten Pati.",
-  progress: null,
-}));
 
 export function ProgramSection() {
   return (
