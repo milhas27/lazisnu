@@ -16,7 +16,7 @@ export function ProgramSection() {
     >
       <SectionHeading id="programs-title" eyebrow="Program" title="Program Strategis" />
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {programs.map((program) => (
           <ProgramCard key={program.title} {...program} />
         ))}
