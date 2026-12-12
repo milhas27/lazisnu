@@ -83,7 +83,11 @@ export function ZakatCalculator() {
   const baseId = useId();
   const [activeId, setActiveId] = useState(tabs[0].id);
   const [rawValues, setRawValues] = useState<Record<string, string>>({});
-  const caretRef = useRef<{ inputId: string; digitsBefore: number } | null>(null);
+  const caretRef = useRef<{
+    inputId: string;
+    digitsBefore: number;
+    forward: boolean;
+  } | null>(null);
 
   const activeTab = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
 
@@ -110,25 +114,33 @@ export function ZakatCalculator() {
       if (/\d/.test(element.value[position])) seenDigits++;
       position++;
     }
+    if (pending.forward) {
+      while (position < element.value.length && !/\d/.test(element.value[position])) position++;
+    }
     element.setSelectionRange(position, position);
   }, [rawValues]);
 
   function handleChange(field: FieldDef, event: ChangeEvent<HTMLInputElement>) {
     const typed = event.target.value;
-    const cleaned =
-      field.unit === "gram"
-        ? typed.replace(/[^0-9.,]/g, "")
-        : typed.replace(/\D/g, "").slice(0, MAX_RUPIAH_DIGITS);
+    const isRupiah = field.unit === "rupiah";
+    const typedDigits = typed.replace(/\D/g, "");
+    const rejected = isRupiah && typedDigits.length > MAX_RUPIAH_DIGITS;
+    const cleaned = isRupiah ? typedDigits : typed.replace(/[^0-9.,]/g, "");
 
-    if (field.unit === "rupiah") {
+    if (isRupiah) {
       const caret = event.target.selectionStart ?? typed.length;
+      const digitsBefore = typed.slice(0, caret).replace(/\D/g, "").length;
       caretRef.current = {
         inputId: `${baseId}-${field.key}`,
-        digitsBefore: typed.slice(0, caret).replace(/\D/g, "").length,
+        digitsBefore: rejected ? Math.max(0, digitsBefore - 1) : digitsBefore,
+        forward: (event.nativeEvent as InputEvent).inputType === "deleteContentForward",
       };
     }
 
-    setRawValues((previous) => ({ ...previous, [field.key]: cleaned }));
+    setRawValues((previous) => ({
+      ...previous,
+      [field.key]: rejected ? (previous[field.key] ?? "") : cleaned,
+    }));
   }
 
   return (
