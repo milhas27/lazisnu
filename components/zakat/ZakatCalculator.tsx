@@ -68,6 +68,8 @@ const tabs: TabDef[] = [
   },
 ];
 
+const MAX_RUPIAH_DIGITS = 15;
+
 const inputClassName =
   "w-full rounded-xl border border-line bg-white py-3 text-base text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
 
@@ -89,7 +91,9 @@ export function ZakatCalculator() {
 
   function handleChange(field: FieldDef, input: string) {
     const cleaned =
-      field.unit === "gram" ? input.replace(/[^0-9.,]/g, "") : input.replace(/\D/g, "");
+      field.unit === "gram"
+        ? input.replace(/[^0-9.,]/g, "")
+        : input.replace(/\D/g, "").slice(0, MAX_RUPIAH_DIGITS);
     setRawValues((previous) => ({ ...previous, [field.key]: cleaned }));
   }
 
