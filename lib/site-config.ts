@@ -41,6 +41,23 @@ export const organizationContact = {
   phone: null as string | null,
 };
 
+// Nomor rekening dan nama pemilik null sampai data resmi tersedia; QRIS belum memiliki data.
+export type PaymentChannel =
+  | {
+      kind: "bank";
+      label: string;
+      accountNumber: string | null;
+      accountName: string | null;
+    }
+  | { kind: "qris"; label: string };
+
+export const paymentChannels: PaymentChannel[] = [
+  { kind: "bank", label: "Bank Syariah Indonesia (BSI)", accountNumber: null, accountName: null },
+  { kind: "bank", label: "Bank Jateng Syariah", accountNumber: null, accountName: null },
+  { kind: "bank", label: "Bank Mandiri", accountNumber: null, accountName: null },
+  { kind: "qris", label: "QRIS" },
+];
+
 export const socialLinks: Record<SocialKey, string | null> = {
   facebook: null,
   instagram: null,

@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { NewsSection } from "@/components/home/NewsSection";
 import { ProgramSection } from "@/components/home/ProgramSection";
 import { QuickActions } from "@/components/home/QuickActions";
+import { ZakatPaymentSection } from "@/components/home/ZakatPaymentSection";
 
 export default function HomePage() {
   return (
@@ -10,6 +11,7 @@ export default function HomePage() {
       <QuickActions />
       <NewsSection />
       <ProgramSection />
+      <ZakatPaymentSection />
     </>
   );
 }
