@@ -31,7 +31,7 @@ function desktopLinkClass(active: boolean) {
 
 function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label="Navigasi utama" className="hidden lg:flex lg:items-center lg:gap-8">
+    <nav aria-label="Navigasi utama" className="hidden xl:flex xl:items-center xl:gap-8">
       {navigation.map((item) =>
         item.children ? (
           <div key={item.label} className="group relative">
@@ -102,13 +102,20 @@ function MobileMenu({
   return (
     <div
       id="mobile-menu"
-      className="border-t border-line bg-white px-5 pb-6 pt-3 lg:hidden"
+      className="border-t border-line bg-white px-5 pb-6 pt-3 xl:hidden"
     >
       <nav aria-label="Navigasi mobile" className="flex flex-col gap-1">
         {navigation.map((item: NavItem) =>
-          item.children
-            ? item.children.map((child) => renderLink(child, true))
-            : renderLink({ label: item.label, href: item.href }, false),
+          item.children ? (
+            <div key={item.label} className="flex flex-col gap-1">
+              <p className="px-3 pt-2 font-heading text-xs font-semibold uppercase tracking-[0.6px] text-brand">
+                {item.label}
+              </p>
+              {item.children.map((child) => renderLink(child, true))}
+            </div>
+          ) : (
+            renderLink({ label: item.label, href: item.href }, false)
+          ),
         )}
       </nav>
       <button
@@ -131,9 +138,9 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between gap-6 px-5 md:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3">
-          <BrandLogo className="size-14 border-brand text-brand lg:-my-7 lg:size-[134px]" />
+          <BrandLogo className="size-14 border-brand text-brand xl:-my-7 xl:size-[134px]" />
           <div className="hidden sm:block">
-            <p className="font-sans text-lg font-bold leading-tight text-brand-dark lg:text-xl">
+            <p className="font-sans text-lg font-bold leading-tight text-brand-dark xl:text-xl">
               {siteConfig.brandName}
             </p>
             <p className="text-xs font-semibold uppercase tracking-[0.6px] text-brand">
@@ -149,7 +156,7 @@ export function SiteHeader() {
             type="button"
             disabled
             title="Segera tersedia"
-            className="hidden h-10 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white disabled:cursor-not-allowed lg:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white disabled:cursor-not-allowed xl:inline-flex"
           >
             <UserIcon className="size-3" />
             Masuk
@@ -161,7 +168,7 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-brand-dark lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-brand-dark xl:hidden"
           >
             {menuOpen ? (
               <CloseIcon className="size-5" />

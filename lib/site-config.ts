@@ -23,7 +23,13 @@ export const navigation: NavItem[] = [
   { label: "Beranda", href: "/" },
   { label: "Profil", children: [{ label: "Tentang Kami", href: "/tentang" }] },
   { label: "Program", href: "/program" },
-  { label: "Layanan ZISWAF", href: "/layanan-ziswaf" },
+  {
+    label: "Layanan ZISWAF",
+    children: [
+      { label: "Ringkasan Layanan", href: "/layanan-ziswaf" },
+      { label: "Kalkulator Zakat", href: "/zakat" },
+    ],
+  },
   { label: "Berita", href: "/berita" },
   { label: "Laporan", href: "/transparansi" },
 ];
