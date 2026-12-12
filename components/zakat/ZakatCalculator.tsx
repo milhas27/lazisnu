@@ -1,6 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+} from "react";
 import {
   calculateZakat,
   formatRupiah,
@@ -77,6 +83,7 @@ export function ZakatCalculator() {
   const baseId = useId();
   const [activeId, setActiveId] = useState(tabs[0].id);
   const [rawValues, setRawValues] = useState<Record<string, string>>({});
+  const caretRef = useRef<{ inputId: string; digitsBefore: number } | null>(null);
 
   const activeTab = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
 
@@ -89,11 +96,38 @@ export function ZakatCalculator() {
 
   const result = calculateZakat(activeTab.toAssets(values), zakatConfig);
 
-  function handleChange(field: FieldDef, input: string) {
+  useLayoutEffect(() => {
+    const pending = caretRef.current;
+    if (!pending) return;
+    caretRef.current = null;
+
+    const element = document.getElementById(pending.inputId);
+    if (!(element instanceof HTMLInputElement)) return;
+
+    let position = 0;
+    let seenDigits = 0;
+    while (position < element.value.length && seenDigits < pending.digitsBefore) {
+      if (/\d/.test(element.value[position])) seenDigits++;
+      position++;
+    }
+    element.setSelectionRange(position, position);
+  }, [rawValues]);
+
+  function handleChange(field: FieldDef, event: ChangeEvent<HTMLInputElement>) {
+    const typed = event.target.value;
     const cleaned =
       field.unit === "gram"
-        ? input.replace(/[^0-9.,]/g, "")
-        : input.replace(/\D/g, "").slice(0, MAX_RUPIAH_DIGITS);
+        ? typed.replace(/[^0-9.,]/g, "")
+        : typed.replace(/\D/g, "").slice(0, MAX_RUPIAH_DIGITS);
+
+    if (field.unit === "rupiah") {
+      const caret = event.target.selectionStart ?? typed.length;
+      caretRef.current = {
+        inputId: `${baseId}-${field.key}`,
+        digitsBefore: typed.slice(0, caret).replace(/\D/g, "").length,
+      };
+    }
+
     setRawValues((previous) => ({ ...previous, [field.key]: cleaned }));
   }
 
@@ -159,7 +193,7 @@ export function ZakatCalculator() {
                   autoComplete="off"
                   placeholder="0"
                   value={displayValue}
-                  onChange={(event) => handleChange(field, event.target.value)}
+                  onChange={(event) => handleChange(field, event)}
                   aria-describedby={`${inputId}-hint`}
                   className={`${inputClassName} ${field.unit === "rupiah" ? "pl-12 pr-4" : "pl-4 pr-16"}`}
                 />
