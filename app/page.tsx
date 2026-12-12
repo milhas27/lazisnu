@@ -1,4 +1,6 @@
 import { HeroSection } from "@/components/home/HeroSection";
+import { NewsSection } from "@/components/home/NewsSection";
+import { ProgramSection } from "@/components/home/ProgramSection";
 import { QuickActions } from "@/components/home/QuickActions";
 
 export default function HomePage() {
@@ -6,6 +8,8 @@ export default function HomePage() {
     <>
       <HeroSection />
       <QuickActions />
+      <NewsSection />
+      <ProgramSection />
     </>
   );
 }
