@@ -1,0 +1,178 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import {
+  ChevronDownIcon,
+  CloseIcon,
+  MenuIcon,
+  UserIcon,
+} from "@/components/ui/icons";
+import { navigation, siteConfig, type NavItem, type NavLink } from "@/lib/site-config";
+import { BrandLogo } from "./BrandLogo";
+
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function isGroupActive(pathname: string, children: NavLink[]) {
+  return children.some((child) => isActive(pathname, child.href));
+}
+
+function desktopLinkClass(active: boolean) {
+  return `border-b-2 pb-1 font-heading text-sm font-medium transition-colors ${
+    active
+      ? "border-brand font-bold text-brand"
+      : "border-transparent text-muted hover:text-brand"
+  }`;
+}
+
+function DesktopNav({ pathname }: { pathname: string }) {
+  return (
+    <nav aria-label="Navigasi utama" className="hidden lg:flex lg:items-center lg:gap-8">
+      {navigation.map((item) =>
+        item.children ? (
+          <div key={item.label} className="group relative">
+            <button
+              type="button"
+              className={`flex items-center gap-1 ${desktopLinkClass(
+                isGroupActive(pathname, item.children),
+              )}`}
+            >
+              {item.label}
+              <ChevronDownIcon className="size-3" />
+            </button>
+            <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="min-w-48 rounded-lg border border-line bg-white p-2 shadow-lg">
+                {item.children.map((child) => (
+                  <Link
+                    key={child.href}
+                    href={child.href}
+                    aria-current={isActive(pathname, child.href) ? "page" : undefined}
+                    className="block rounded-md px-3 py-2 font-heading text-sm font-medium text-muted hover:bg-surface hover:text-brand"
+                  >
+                    {child.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <Link
+            key={item.label}
+            href={item.href}
+            aria-current={isActive(pathname, item.href) ? "page" : undefined}
+            className={desktopLinkClass(isActive(pathname, item.href))}
+          >
+            {item.label}
+          </Link>
+        ),
+      )}
+    </nav>
+  );
+}
+
+function MobileMenu({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const renderLink = (link: NavLink, nested: boolean) => (
+    <Link
+      key={link.href}
+      href={link.href}
+      onClick={onNavigate}
+      aria-current={isActive(pathname, link.href) ? "page" : undefined}
+      className={`block rounded-lg px-3 py-3 font-heading text-base font-medium ${
+        nested ? "pl-6" : ""
+      } ${
+        isActive(pathname, link.href)
+          ? "bg-surface font-bold text-brand"
+          : "text-muted hover:bg-surface hover:text-brand"
+      }`}
+    >
+      {link.label}
+    </Link>
+  );
+
+  return (
+    <div
+      id="mobile-menu"
+      className="border-t border-line bg-white px-5 pb-6 pt-3 lg:hidden"
+    >
+      <nav aria-label="Navigasi mobile" className="flex flex-col gap-1">
+        {navigation.map((item: NavItem) =>
+          item.children
+            ? item.children.map((child) => renderLink(child, true))
+            : renderLink({ label: item.label, href: item.href }, false),
+        )}
+      </nav>
+      <button
+        type="button"
+        disabled
+        className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-white disabled:cursor-not-allowed"
+      >
+        <UserIcon className="size-3" />
+        Masuk
+      </button>
+    </div>
+  );
+}
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
+      <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between gap-6 px-5 md:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-3">
+          <BrandLogo className="size-14 border-brand text-brand lg:-my-7 lg:size-[134px]" />
+          <div className="hidden sm:block">
+            <p className="font-sans text-lg font-bold leading-tight text-brand-dark lg:text-xl">
+              {siteConfig.brandName}
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.6px] text-brand">
+              {siteConfig.headerSubtitle}
+            </p>
+          </div>
+        </Link>
+
+        <div className="flex items-center gap-4">
+          <DesktopNav pathname={pathname} />
+
+          <button
+            type="button"
+            disabled
+            title="Segera tersedia"
+            className="hidden h-10 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white disabled:cursor-not-allowed lg:inline-flex"
+          >
+            <UserIcon className="size-3" />
+            Masuk
+          </button>
+
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-brand-dark lg:hidden"
+          >
+            {menuOpen ? (
+              <CloseIcon className="size-5" />
+            ) : (
+              <MenuIcon className="size-5" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen ? <MobileMenu pathname={pathname} onNavigate={() => setMenuOpen(false)} /> : null}
+    </header>
+  );
+}

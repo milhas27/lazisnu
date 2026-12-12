@@ -1,0 +1,124 @@
+import {
+  FacebookIcon,
+  InstagramIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+  TiktokIcon,
+  YoutubeIcon,
+} from "@/components/ui/icons";
+import {
+  organizationContact,
+  siteConfig,
+  socialLinks,
+  type SocialKey,
+} from "@/lib/site-config";
+import { BrandLogo } from "./BrandLogo";
+
+const socialItems: { key: SocialKey; label: string; Icon: typeof FacebookIcon }[] = [
+  { key: "facebook", label: "Facebook", Icon: FacebookIcon },
+  { key: "instagram", label: "Instagram", Icon: InstagramIcon },
+  { key: "youtube", label: "YouTube", Icon: YoutubeIcon },
+  { key: "tiktok", label: "TikTok", Icon: TiktokIcon },
+];
+
+const socialClass =
+  "flex size-10 items-center justify-center rounded-full bg-brand-icon text-accent";
+
+function ContactValue({ value, href }: { value: string | null; href: string }) {
+  if (!value) {
+    return <span className="text-brand-soft/70">Belum tersedia</span>;
+  }
+  return (
+    <a href={`${href}${value}`} className="text-brand-soft hover:text-white">
+      {value}
+    </a>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-brand-edge bg-brand-deep text-white">
+      <div className="mx-auto max-w-[1280px] px-5 pt-12 md:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <section className="space-y-5">
+            <div className="flex items-center gap-4">
+              <BrandLogo className="h-[69px] w-[132px] shrink-0 rounded-lg border-white/60 text-white" />
+              <div>
+                <p className="text-xl font-bold leading-tight">{siteConfig.brandName}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.6px]">
+                  {siteConfig.footerSubtitle}
+                </p>
+              </div>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-brand-soft">
+              Lembaga Amil Zakat, Infak, dan Sedekah Nahdlatul Ulama Kabupaten Pati yang
+              berkhidmat mengelola dana ZISWAF secara amanah, profesional, dan transparan.
+            </p>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="border-b border-brand-edge pb-2 text-base font-bold">
+              Media Sosial
+            </h2>
+            <p className="text-sm leading-5 text-brand-soft">
+              Ikuti kabar kegiatan dan penyaluran filantropi melalui media resmi:
+            </p>
+            <ul className="flex gap-3">
+              {socialItems.map(({ key, label, Icon }) => {
+                const url = socialLinks[key];
+                return (
+                  <li key={key}>
+                    {url ? (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${label} LAZISNU Pati`}
+                        className={`${socialClass} hover:bg-brand-edge`}
+                      >
+                        <Icon className="size-4" />
+                      </a>
+                    ) : (
+                      <span
+                        aria-label={`${label} LAZISNU Pati, tautan belum tersedia`}
+                        title="Tautan belum tersedia"
+                        className={`${socialClass} opacity-60`}
+                      >
+                        <Icon className="size-4" />
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="border-b border-brand-edge pb-2 text-base font-bold">
+              Hubungi Kami
+            </h2>
+            <ul className="space-y-3 text-sm leading-5 text-brand-soft">
+              <li className="flex gap-3">
+                <MapPinIcon className="mt-0.5 size-4 shrink-0 text-accent" />
+                <span>{organizationContact.address}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <MailIcon className="size-4 shrink-0 text-accent" />
+                <ContactValue value={organizationContact.email} href="mailto:" />
+              </li>
+              <li className="flex items-center gap-3">
+                <PhoneIcon className="size-4 shrink-0 text-accent" />
+                <ContactValue value={organizationContact.phone} href="tel:" />
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div className="mt-12 border-t border-brand-icon/70 py-6 text-center text-xs text-copyright">
+          {siteConfig.copyright}
+        </div>
+      </div>
+    </footer>
+  );
+}
