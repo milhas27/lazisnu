@@ -1,0 +1,50 @@
+export type SummaryMetric = {
+  id: string;
+  label: string;
+  value: string | null;
+};
+
+export type AsnafCategory = {
+  id: string;
+  name: string;
+  percentage: number | null;
+};
+
+export type DistributionRecord = {
+  id: string;
+  date: string;
+  program: string;
+  beneficiary: string;
+  amount: string;
+};
+
+export type AuditItem = {
+  id: string;
+  label: string;
+  status: string | null;
+};
+
+export const summaryMetrics: SummaryMetric[] = [
+  { id: "total-tersalurkan", label: "Total dana tersalurkan", value: null },
+  { id: "muzakki-donatur", label: "Jumlah muzakki/donatur", value: null },
+  { id: "penerima-manfaat", label: "Jumlah penerima manfaat", value: null },
+];
+
+export const asnafCategories: AsnafCategory[] = [
+  { id: "fakir", name: "Fakir", percentage: null },
+  { id: "miskin", name: "Miskin", percentage: null },
+  { id: "amil", name: "Amil", percentage: null },
+  { id: "muallaf", name: "Muallaf", percentage: null },
+  { id: "riqab", name: "Riqab", percentage: null },
+  { id: "gharimin", name: "Gharimin", percentage: null },
+  { id: "fisabilillah", name: "Fisabilillah", percentage: null },
+  { id: "ibnu-sabil", name: "Ibnu Sabil", percentage: null },
+];
+
+export const distributionHistory: DistributionRecord[] = [];
+
+export const auditItems: AuditItem[] = [
+  { id: "laporan-keuangan", label: "Laporan keuangan", status: null },
+  { id: "laporan-kegiatan", label: "Laporan kegiatan", status: null },
+  { id: "status-audit", label: "Status audit", status: null },
+];
