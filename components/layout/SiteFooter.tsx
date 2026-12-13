@@ -30,7 +30,7 @@ const socialItems: { key: SocialKey; label: string; Icon: typeof FacebookIcon }[
 ];
 
 const socialClass =
-  "flex size-10 items-center justify-center rounded-full bg-brand-icon text-accent";
+  "flex size-10 items-center justify-center rounded-full bg-brand-icon text-accent transition-colors duration-200";
 
 function ContactValue({ value, href }: { value: string | null; href: string | null }) {
   if (!value || !href) {
