@@ -21,7 +21,7 @@ export function ZisServiceCard({
       href={href}
       className="group flex h-full flex-col gap-5 rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
     >
-      <span className="flex size-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
+      <span className="flex size-12 items-center justify-center rounded-xl bg-accent-soft text-accent-deep transition group-hover:bg-accent group-hover:text-white">
         {icon}
       </span>
       <div className="flex flex-1 flex-col gap-2">
