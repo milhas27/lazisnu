@@ -92,7 +92,11 @@ export default function TentangPage() {
             </div>
             <div>
               <dt className="text-sm font-semibold text-muted">Telepon</dt>
-              <dd className="mt-1 text-sm text-ink">{organizationContact.phone ?? "Belum tersedia"}</dd>
+              <dd className="mt-1 text-sm text-ink">
+                <a href={organizationContact.phoneHref} className="hover:text-brand">
+                  {organizationContact.phone}
+                </a>
+              </dd>
             </div>
           </dl>
         </section>

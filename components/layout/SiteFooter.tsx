@@ -32,12 +32,12 @@ const socialItems: { key: SocialKey; label: string; Icon: typeof FacebookIcon }[
 const socialClass =
   "flex size-10 items-center justify-center rounded-full bg-brand-icon text-accent";
 
-function ContactValue({ value, href }: { value: string | null; href: string }) {
-  if (!value) {
+function ContactValue({ value, href }: { value: string | null; href: string | null }) {
+  if (!value || !href) {
     return <span className="text-brand-soft/70">Belum tersedia</span>;
   }
   return (
-    <a href={`${href}${value}`} className="text-brand-soft hover:text-white">
+    <a href={href} className="text-brand-soft hover:text-white">
       {value}
     </a>
   );
@@ -133,11 +133,14 @@ export function SiteFooter() {
               </li>
               <li className="flex items-center gap-3">
                 <MailIcon className="size-4 shrink-0 text-accent" />
-                <ContactValue value={organizationContact.email} href="mailto:" />
+                <ContactValue
+                  value={organizationContact.email}
+                  href={organizationContact.email ? `mailto:${organizationContact.email}` : null}
+                />
               </li>
               <li className="flex items-center gap-3">
                 <PhoneIcon className="size-4 shrink-0 text-accent" />
-                <ContactValue value={organizationContact.phone} href="tel:" />
+                <ContactValue value={organizationContact.phone} href={organizationContact.phoneHref} />
               </li>
             </ul>
           </section>

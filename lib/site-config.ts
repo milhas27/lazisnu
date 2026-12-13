@@ -38,7 +38,8 @@ export const navigation: NavItem[] = [
 export const organizationContact = {
   address: "Gedung PCNU Kab. Pati, Jl. Dr. Susanto No. 4, Pati, Jawa Tengah",
   email: null as string | null,
-  phone: null as string | null,
+  phone: "0851 3884 1220",
+  phoneHref: "tel:+6285138841220",
 };
 
 // Nomor rekening dan nama pemilik null sampai data resmi tersedia; QRIS belum memiliki data.
