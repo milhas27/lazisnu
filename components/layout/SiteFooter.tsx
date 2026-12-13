@@ -7,6 +7,7 @@ import {
   TiktokIcon,
   YoutubeIcon,
 } from "@/components/ui/icons";
+import Image from "next/image";
 import Link from "next/link";
 import {
   navigation,
@@ -20,7 +21,6 @@ const footerLinks = [
   { label: "Beranda", href: "/" },
   ...navigation.flatMap((item) => (item.children ? item.children : [{ label: item.label, href: item.href }])),
 ];
-import { BrandLogo } from "./BrandLogo";
 
 const socialItems: { key: SocialKey; label: string; Icon: typeof FacebookIcon }[] = [
   { key: "facebook", label: "Facebook", Icon: FacebookIcon },
@@ -50,7 +50,13 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <section className="space-y-5">
             <div className="flex items-center gap-4">
-              <BrandLogo className="h-[69px] w-[132px] shrink-0 rounded-lg border-white/60 text-white" />
+              <Image
+                src="/images/Logo%20Resmi%20NU%20Care%20-%20LAZISNU%20Pati%20(Header).png"
+                alt="Logo NU Care-LAZISNU Kabupaten Pati"
+                width={536}
+                height={536}
+                className="size-[69px] shrink-0 object-contain"
+              />
               <div>
                 <p className="text-xl font-bold leading-tight">{siteConfig.brandName}</p>
                 <p className="text-xs font-semibold uppercase tracking-[0.6px]">
