@@ -51,11 +51,11 @@ export function SiteFooter() {
           <section className="space-y-5">
             <div className="flex items-center gap-4">
               <Image
-                src="/images/Logo%20Resmi%20NU%20Care%20-%20LAZISNU%20Pati%20(Header).png"
+                src="/images/Logo%20Resmi%20NU%20Care%20-%20LAZISNU%20Pati%20(Footer).png"
                 alt="Logo NU Care-LAZISNU Kabupaten Pati"
-                width={536}
-                height={536}
-                className="size-[69px] shrink-0 object-contain"
+                width={528}
+                height={276}
+                className="h-[69px] w-auto shrink-0"
               />
               <div>
                 <p className="text-xl font-bold leading-tight">{siteConfig.brandName}</p>
