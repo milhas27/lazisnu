@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -10,7 +11,6 @@ import {
   UserIcon,
 } from "@/components/ui/icons";
 import { navigation, siteConfig, type NavItem, type NavLink } from "@/lib/site-config";
-import { BrandLogo } from "./BrandLogo";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -138,7 +138,14 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between gap-6 px-5 md:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3">
-          <BrandLogo className="size-14 border-brand text-brand xl:-my-7 xl:size-[134px]" />
+          <Image
+            src="/images/Logo%20Resmi%20NU%20Care%20-%20LAZISNU%20Pati%20(Header).png"
+            alt="Logo NU Care-LAZISNU Kabupaten Pati"
+            width={536}
+            height={536}
+            priority
+            className="size-14 shrink-0 object-contain xl:-my-7 xl:size-[134px]"
+          />
           <div className="hidden sm:block">
             <p className="font-sans text-lg font-bold leading-tight text-brand-dark xl:text-xl">
               {siteConfig.brandName}
