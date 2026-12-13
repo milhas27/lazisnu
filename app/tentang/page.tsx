@@ -58,12 +58,9 @@ export default function TentangPage() {
           <h2 id="visi-misi-title" className="sr-only">
             Visi dan Misi
           </h2>
-          <article className="relative overflow-hidden rounded-2xl bg-brand p-8 text-white shadow-sm md:p-12">
+          <article className="rounded-2xl bg-brand p-8 text-white shadow-sm md:p-12">
             <p className="font-heading text-sm font-bold uppercase tracking-widest text-white/80">Visi</p>
-            <p className="mt-4 max-w-3xl font-heading text-2xl font-bold leading-snug md:text-3xl">{vision}</p>
-            <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-10 font-heading text-[200px] leading-none text-white/10">
-              &ldquo;
-            </span>
+            <p className="mt-4 text-base leading-7 text-white">{vision}</p>
           </article>
           <div>
             <p className="font-heading text-sm font-bold uppercase tracking-widest text-brand">Misi</p>
