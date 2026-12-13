@@ -25,7 +25,7 @@ export function HistoryTimeline({ items }: HistoryTimelineProps) {
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveIndex(index)}
-              className={`rounded-full border px-4 py-1.5 font-heading text-sm font-bold transition-colors ${
+              className={`rounded-full border px-4 py-1.5 font-heading text-base font-bold transition-colors ${
                 isActive
                   ? "border-brand bg-brand text-white"
                   : "border-line bg-white text-muted hover:border-brand hover:text-brand"
@@ -43,7 +43,7 @@ export function HistoryTimeline({ items }: HistoryTimelineProps) {
       >
         <div className="space-y-3">
           <p className="font-heading text-4xl font-extrabold text-brand md:text-5xl">{active.year}</p>
-          <p className="max-w-xl text-base leading-7 text-ink">{active.text}</p>
+          <p className="max-w-xl text-lg leading-8 text-ink">{active.text}</p>
         </div>
 
         <div className="flex shrink-0 items-center gap-3">
@@ -51,18 +51,18 @@ export function HistoryTimeline({ items }: HistoryTimelineProps) {
             type="button"
             onClick={() => setActiveIndex((index) => index - 1)}
             disabled={isFirst}
-            className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full border border-line bg-white px-4 py-2 text-base font-semibold text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
           >
             Sebelumnya
           </button>
-          <span className="min-w-14 text-center text-sm text-muted">
+          <span className="min-w-14 text-center text-base text-muted">
             {activeIndex + 1} / {items.length}
           </span>
           <button
             type="button"
             onClick={() => setActiveIndex((index) => index + 1)}
             disabled={isLast}
-            className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full border border-line bg-white px-4 py-2 text-base font-semibold text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
           >
             Berikutnya
           </button>

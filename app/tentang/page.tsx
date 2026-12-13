@@ -54,16 +54,13 @@ export default function TentangPage() {
       />
 
       <div className="mx-auto w-full max-w-[1280px] space-y-10 px-5 py-14 md:px-8 md:py-20">
-        <section aria-labelledby="visi-misi-title" className="space-y-6">
-          <h2 id="visi-misi-title" className="sr-only">
-            Visi dan Misi
-          </h2>
+        <section aria-labelledby="visi-title" className="space-y-6">
           <article className="rounded-2xl bg-brand p-8 text-white shadow-sm md:p-12">
-            <p className="font-heading text-sm font-bold uppercase tracking-widest text-white/80">Visi</p>
-            <p className="mt-4 text-base leading-7 text-white">{vision}</p>
+            <h2 id="visi-title" className="font-heading text-2xl font-bold text-white md:text-3xl">Visi</h2>
+            <p className="mt-4 text-base leading-7 text-white md:text-lg md:leading-8">{vision}</p>
           </article>
           <div>
-            <p className="font-heading text-sm font-bold uppercase tracking-widest text-brand">Misi</p>
+            <h2 className="font-heading text-2xl font-bold text-ink md:text-3xl">Misi</h2>
             <ol className="mt-4 grid gap-4 md:grid-cols-2">
               {missions.map((mission, index) => (
                 <li
@@ -73,7 +70,7 @@ export default function TentangPage() {
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft font-heading text-sm font-bold text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                     {index + 1}
                   </span>
-                  <span className="text-base leading-7 text-ink">{mission}</span>
+                  <span className="text-base leading-7 text-ink md:text-lg md:leading-8">{mission}</span>
                 </li>
               ))}
             </ol>
@@ -81,14 +78,14 @@ export default function TentangPage() {
         </section>
 
         <section aria-labelledby="sejarah-title" className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-10">
-          <h2 id="sejarah-title" className="font-heading text-xl font-bold text-ink">
+          <h2 id="sejarah-title" className="font-heading text-2xl font-bold text-ink md:text-3xl">
             Sejarah Lembaga
           </h2>
-          <p className="mt-2 text-sm text-muted">Pilih tahun untuk melihat peristiwanya.</p>
+          <p className="mt-2 text-base text-muted">Pilih tahun untuk melihat peristiwanya.</p>
           <div className="mt-6">
             <HistoryTimeline items={history} />
           </div>
-          <p className="mt-6 text-xs text-muted">
+          <p className="mt-6 text-sm text-muted">
             Sumber: profil NU Care-LAZISNU pusat,{" "}
             <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
               nucare.id
