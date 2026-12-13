@@ -16,6 +16,7 @@ export function SectionHeading({ eyebrow, title, id }: SectionHeadingProps) {
       >
         {title}
       </h2>
+      <span aria-hidden="true" className="mx-auto mt-5 block h-1 w-14 rounded-full bg-linear-to-r from-brand to-accent" />
     </div>
   );
 }

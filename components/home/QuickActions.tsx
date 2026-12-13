@@ -53,6 +53,7 @@ export function QuickActions() {
         >
           Pilihan Tunaikan Ibadah Sosial
         </h2>
+        <span aria-hidden="true" className="mx-auto mt-5 block h-1 w-14 rounded-full bg-linear-to-r from-brand to-accent" />
       </div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
