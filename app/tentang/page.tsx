@@ -65,7 +65,7 @@ export default function TentangPage() {
               {missions.map((mission, index) => (
                 <li
                   key={mission}
-                  className="group flex gap-4 rounded-2xl border border-line bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-md"
+                  className="group flex flex-col items-center gap-4 rounded-2xl border border-line bg-white p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-md"
                 >
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft font-heading text-sm font-bold text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                     {index + 1}
