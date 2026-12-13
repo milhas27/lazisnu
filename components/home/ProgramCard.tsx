@@ -3,12 +3,14 @@ import { MediaPlaceholder } from "./MediaPlaceholder";
 type ProgramCardProps = {
   imageLabel: string;
   title: string;
+  icon: (props: { className?: string }) => React.ReactNode;
   progress: number | null;
 };
 
 export function ProgramCard({
   imageLabel,
   title,
+  icon: Icon,
   progress,
 }: ProgramCardProps) {
   return (
@@ -19,6 +21,7 @@ export function ProgramCard({
       <div className="overflow-hidden">
         <MediaPlaceholder
           label={imageLabel}
+          icon={<Icon className="size-20" />}
           className="aspect-[16/9] w-full transition-transform duration-500 group-hover:scale-105"
         />
       </div>

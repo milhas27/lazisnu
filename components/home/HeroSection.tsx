@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, HeartIcon } from "@/components/ui/icons";
 import { siteConfig } from "@/lib/site-config";
 
 type HeroTagline = { before: string; highlight: string; after: string };
@@ -100,7 +100,9 @@ export function HeroSection() {
               priority={i === 0}
             />
           ) : (
-            <div className="size-full bg-brand" />
+            <div className="flex size-full items-center justify-center bg-brand">
+              <HeartIcon className="size-40 text-white/20" />
+            </div>
           )}
         </div>
       ))}

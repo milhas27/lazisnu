@@ -159,3 +159,55 @@ export function CalculatorIcon({ className }: IconProps) {
     </Icon>
   );
 }
+
+export function BookOpenIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+    </Icon>
+  );
+}
+
+export function UsersIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <circle cx="9" cy="8" r="4" />
+      <path d="M1 21c0-4 3.6-7 8-7s8 3 8 7" />
+      <path d="M16 3.5a4 4 0 0 1 0 7M23 21c0-3-1.8-5.4-4.5-6.5" />
+    </Icon>
+  );
+}
+
+export function ActivityIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+    </Icon>
+  );
+}
+
+export function ShieldIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </Icon>
+  );
+}
+
+export function LeafIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z" />
+      <path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12" />
+    </Icon>
+  );
+}
+
+export function NewspaperIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M7 8h10M7 12h10M7 16h6" />
+    </Icon>
+  );
+}
