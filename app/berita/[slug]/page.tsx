@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { MediaPlaceholder } from "@/components/home/MediaPlaceholder";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, NewspaperIcon } from "@/components/ui/icons";
 import { findNewsArticle, newsArticles } from "@/lib/news/data";
 
 type Props = {
@@ -52,6 +52,7 @@ export default async function BeritaDetailPage({ params }: Props) {
 
       <MediaPlaceholder
         label={`Placeholder gambar ${article.title}`}
+        icon={<NewspaperIcon className="size-20" />}
         className="mt-8 aspect-[16/9] w-full rounded-2xl"
       />
 

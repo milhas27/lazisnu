@@ -19,7 +19,7 @@ export function ZisServiceCard({
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col gap-5 rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
+      className="group flex h-full flex-col gap-5 rounded-2xl border border-t-4 border-line border-t-brand bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
     >
       <span className="flex size-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
         {icon}

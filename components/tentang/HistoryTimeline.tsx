@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 
 type HistoryItem = { year: string; text: string };
 
@@ -49,22 +50,24 @@ export function HistoryTimeline({ items }: HistoryTimelineProps) {
         <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
+            aria-label="Sebelumnya"
             onClick={() => setActiveIndex((index) => index - 1)}
             disabled={isFirst}
-            className="rounded-full border border-line bg-white px-4 py-2 text-base font-semibold text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Sebelumnya
+            <ArrowLeftIcon className="size-5" />
           </button>
           <span className="min-w-14 text-center text-base text-muted">
             {activeIndex + 1} / {items.length}
           </span>
           <button
             type="button"
+            aria-label="Berikutnya"
             onClick={() => setActiveIndex((index) => index + 1)}
             disabled={isLast}
-            className="rounded-full border border-line bg-white px-4 py-2 text-base font-semibold text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Berikutnya
+            <ArrowRightIcon className="size-5" />
           </button>
         </div>
       </div>

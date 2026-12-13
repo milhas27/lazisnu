@@ -6,99 +6,47 @@ import {
   useRef,
   useState,
   type ChangeEvent,
+  type FormEvent,
 } from "react";
 import {
-  calculateZakat,
+  calculateZakatMal,
   formatRupiah,
   formatRupiahDigits,
-  parseGramInput,
+  nisabIdr,
   parseRupiahDigits,
-  type ZakatAssets,
+  type ZakatResult,
 } from "@/lib/zakat/calculate";
 import { zakatConfig } from "@/lib/zakat/config";
 
-type FieldDef = {
-  key: string;
-  label: string;
-  hint: string;
-  unit: "rupiah" | "gram";
-};
-
-type TabDef = {
-  id: string;
-  label: string;
-  description: string;
-  fields: FieldDef[];
-  toAssets: (values: Record<string, number>) => ZakatAssets;
-};
-
-const tabs: TabDef[] = [
-  {
-    id: "penghasilan",
-    label: "Penghasilan",
-    description: "Masukkan penghasilan rutin yang Anda terima per bulan.",
-    fields: [
-      { key: "penghasilanBulanan", label: "Penghasilan bulanan", hint: "Gaji atau penghasilan rutin per bulan", unit: "rupiah" },
-      { key: "penghasilanLain", label: "Penghasilan lain", hint: "Penghasilan tambahan per bulan", unit: "rupiah" },
-    ],
-    toAssets: (values) => ({
-      nilaiUangIdr: values.penghasilanBulanan + values.penghasilanLain,
-      beratEmasGram: 0,
-    }),
-  },
-  {
-    id: "emas-tabungan",
-    label: "Emas & Tabungan",
-    description: "Masukkan saldo tabungan dan berat emas yang Anda miliki.",
-    fields: [
-      { key: "tabungan", label: "Tabungan & deposito", hint: "Total saldo tabungan dan deposito", unit: "rupiah" },
-      { key: "emas", label: "Berat emas", hint: "Dalam gram", unit: "gram" },
-    ],
-    toAssets: (values) => ({
-      nilaiUangIdr: values.tabungan,
-      beratEmasGram: values.emas,
-    }),
-  },
-  {
-    id: "perdagangan",
-    label: "Perdagangan",
-    description: "Masukkan nilai kas, piutang, dan persediaan barang usaha.",
-    fields: [
-      { key: "kasPiutang", label: "Kas & piutang", hint: "Uang tunai dan piutang usaha", unit: "rupiah" },
-      { key: "persediaan", label: "Nilai persediaan barang", hint: "Nilai barang dagangan", unit: "rupiah" },
-    ],
-    toAssets: (values) => ({
-      nilaiUangIdr: values.kasPiutang + values.persediaan,
-      beratEmasGram: 0,
-    }),
-  },
+const zakatTypes = [
+  { id: "mal", label: "Zakat Mal", available: true },
+  { id: "pertanian", label: "Zakat Pertanian", available: false },
+  { id: "perdagangan", label: "Zakat Perdagangan", available: false },
+  { id: "emas", label: "Zakat Emas, Perak dan Perhiasan", available: false },
+  { id: "tambak", label: "Zakat Tambak", available: false },
+  { id: "saham", label: "Zakat Saham", available: false },
+  { id: "peternakan", label: "Zakat Peternakan", available: false },
+  { id: "perusahaan", label: "Zakat Perusahaan", available: false },
+  { id: "properti", label: "Zakat Properti", available: false },
+  { id: "pertambangan", label: "Zakat Pertambangan", available: false },
+  { id: "pendapatan-jasa", label: "Zakat Pendapatan Dan Jasa", available: false },
+  { id: "profesi", label: "Zakat Profesi", available: false },
 ];
 
 const MAX_RUPIAH_DIGITS = 15;
 
 const inputClassName =
-  "w-full rounded-xl border border-line bg-white py-3 text-base text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+  "w-full rounded-xl border border-line bg-white py-3 pl-12 pr-4 text-base text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
 
 export function ZakatCalculator() {
   const baseId = useId();
-  const [activeId, setActiveId] = useState(tabs[0].id);
   const [rawValues, setRawValues] = useState<Record<string, string>>({});
+  const [result, setResult] = useState<ZakatResult | null>(null);
   const caretRef = useRef<{
     inputId: string;
     digitsBefore: number;
     forward: boolean;
   } | null>(null);
-
-  const activeTab = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
-
-  const values: Record<string, number> = {};
-  for (const field of activeTab.fields) {
-    const raw = rawValues[field.key] ?? "";
-    values[field.key] =
-      field.unit === "gram" ? parseGramInput(raw) : parseRupiahDigits(raw);
-  }
-
-  const result = calculateZakat(activeTab.toAssets(values), zakatConfig);
 
   useLayoutEffect(() => {
     const pending = caretRef.current;
@@ -120,72 +68,97 @@ export function ZakatCalculator() {
     element.setSelectionRange(position, position);
   }, [rawValues]);
 
-  function handleChange(field: FieldDef, event: ChangeEvent<HTMLInputElement>) {
+  function handleChange(key: string, event: ChangeEvent<HTMLInputElement>) {
     const typed = event.target.value;
-    const isRupiah = field.unit === "rupiah";
     const typedDigits = typed.replace(/\D/g, "");
-    const rejected = isRupiah && typedDigits.length > MAX_RUPIAH_DIGITS;
-    const cleaned = isRupiah ? typedDigits : typed.replace(/[^0-9.,]/g, "");
+    const rejected = typedDigits.length > MAX_RUPIAH_DIGITS;
 
-    if (isRupiah) {
-      const caret = event.target.selectionStart ?? typed.length;
-      const digitsBefore = typed.slice(0, caret).replace(/\D/g, "").length;
-      caretRef.current = {
-        inputId: `${baseId}-${field.key}`,
-        digitsBefore: rejected ? Math.max(0, digitsBefore - 1) : digitsBefore,
-        forward: (event.nativeEvent as InputEvent).inputType === "deleteContentForward",
-      };
-    }
+    const caret = event.target.selectionStart ?? typed.length;
+    const digitsBefore = typed.slice(0, caret).replace(/\D/g, "").length;
+    caretRef.current = {
+      inputId: `${baseId}-${key}`,
+      digitsBefore: rejected ? Math.max(0, digitsBefore - 1) : digitsBefore,
+      forward: (event.nativeEvent as InputEvent).inputType === "deleteContentForward",
+    };
 
+    setResult(null);
     setRawValues((previous) => ({
       ...previous,
-      [field.key]: rejected ? (previous[field.key] ?? "") : cleaned,
+      [key]: rejected ? (previous[key] ?? "") : typedDigits,
     }));
   }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setResult(
+      calculateZakatMal(
+        parseRupiahDigits(rawValues.harta ?? ""),
+        parseRupiahDigits(rawValues.utang ?? ""),
+      ),
+    );
+  }
+
+  function handleReset() {
+    setRawValues({});
+    setResult(null);
+  }
+
+  const fields = [
+    {
+      key: "harta",
+      label: "Total Harta",
+      placeholder: "Masukkan total harta",
+      hint: "Termasuk tabungan, deposito, investasi, dll",
+    },
+    {
+      key: "utang",
+      label: "Total Utang - Opsional",
+      placeholder: "Masukkan total utang",
+      hint: "Utang yang harus dibayar dalam waktu dekat",
+    },
+  ];
 
   return (
     <div className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
       <h3 className="font-heading text-xl font-bold text-ink">Kalkulator Zakat</h3>
+      <p className="mt-2 text-sm leading-6 text-muted">Hitung zakat Anda dengan mudah dan akurat</p>
 
-      <div
-        role="tablist"
-        aria-label="Jenis zakat"
-        className="mt-6 grid grid-cols-3 gap-1 rounded-xl bg-surface p-1"
-      >
-        {tabs.map((tab) => {
-          const selected = tab.id === activeTab.id;
-          return (
+      <div className="mt-6">
+        <p className="font-heading text-sm font-semibold text-ink">Pilih Jenis Zakat</p>
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {zakatTypes.map((type) => (
             <button
-              key={tab.id}
+              key={type.id}
               type="button"
-              role="tab"
-              id={`${baseId}-tab-${tab.id}`}
-              aria-selected={selected}
-              aria-controls={`${baseId}-panel`}
-              onClick={() => setActiveId(tab.id)}
-              className={`rounded-lg px-2 py-2.5 font-heading text-xs font-semibold transition sm:text-sm ${
-                selected ? "bg-white text-brand-dark shadow-sm" : "text-muted hover:text-ink"
+              disabled={!type.available}
+              aria-pressed={type.available}
+              className={`rounded-xl border px-4 py-3 text-left font-heading text-sm font-semibold transition ${
+                type.available
+                  ? "border-brand bg-brand-soft text-brand-dark"
+                  : "border-line bg-surface text-muted/70 cursor-not-allowed"
               }`}
             >
-              {tab.label}
+              {type.label}
+              {type.available ? null : <span className="ml-2 text-xs font-normal">(segera hadir)</span>}
             </button>
-          );
-        })}
+          ))}
+        </div>
       </div>
 
-      <div
-        role="tabpanel"
-        id={`${baseId}-panel`}
-        aria-labelledby={`${baseId}-tab-${activeTab.id}`}
-        className="mt-6 flex flex-col gap-5"
-      >
-        <p className="text-sm leading-6 text-muted">{activeTab.description}</p>
+      <div className="mt-6 rounded-xl border border-line bg-surface p-4 text-sm leading-6 text-muted">
+        <p>
+          Nisab: <span className="font-semibold text-ink">{formatRupiah(nisabIdr)}</span> (setara{" "}
+          {zakatConfig.nisabGoldGrams} gram emas)
+        </p>
+        <p>
+          Harga emas: <span className="font-semibold text-ink">{formatRupiah(zakatConfig.goldPricePerGramIdr)}/gram</span>
+        </p>
+      </div>
 
-        {activeTab.fields.map((field) => {
+      <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5">
+        {fields.map((field) => {
           const inputId = `${baseId}-${field.key}`;
           const raw = rawValues[field.key] ?? "";
-          const displayValue =
-            field.unit === "gram" ? raw : formatRupiahDigits(raw);
 
           return (
             <div key={field.key} className="flex flex-col gap-2">
@@ -193,27 +166,20 @@ export function ZakatCalculator() {
                 {field.label}
               </label>
               <div className="relative">
-                {field.unit === "rupiah" ? (
-                  <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-sm font-semibold text-muted">
-                    Rp
-                  </span>
-                ) : null}
+                <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-sm font-semibold text-muted">
+                  Rp
+                </span>
                 <input
                   id={inputId}
                   type="text"
-                  inputMode={field.unit === "rupiah" ? "numeric" : "decimal"}
+                  inputMode="numeric"
                   autoComplete="off"
-                  placeholder="0"
-                  value={displayValue}
-                  onChange={(event) => handleChange(field, event)}
+                  placeholder={field.placeholder}
+                  value={formatRupiahDigits(raw)}
+                  onChange={(event) => handleChange(field.key, event)}
                   aria-describedby={`${inputId}-hint`}
-                  className={`${inputClassName} ${field.unit === "rupiah" ? "pl-12 pr-4" : "pl-4 pr-16"}`}
+                  className={inputClassName}
                 />
-                {field.unit === "gram" ? (
-                  <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-semibold text-muted">
-                    gram
-                  </span>
-                ) : null}
               </div>
               <p id={`${inputId}-hint`} className="text-xs text-muted">
                 {field.hint}
@@ -222,36 +188,49 @@ export function ZakatCalculator() {
           );
         })}
 
-        <div className="mt-2 rounded-xl border border-line bg-surface p-5" aria-live="polite">
-          {result.status === "belum-final" ? (
-            <div className="flex flex-col gap-2">
-              <p className="font-heading text-base font-bold text-ink">
-                Perhitungan belum dapat difinalisasi
-              </p>
-              <p className="text-sm leading-6 text-muted">
-                Nisab dan harga emas belum terverifikasi, sehingga nominal zakat belum ditampilkan.
-              </p>
-            </div>
-          ) : null}
-
-          {result.status === "belum-mencapai-nisab" ? (
-            <div className="flex flex-col gap-2">
-              <p className="font-heading text-base font-bold text-ink">Harta belum mencapai nisab</p>
-              <p className="text-sm text-muted">Total harta: {formatRupiah(result.totalHartaIdr)}</p>
-              <p className="text-sm text-muted">Nisab: {formatRupiah(result.nisabIdr)}</p>
-            </div>
-          ) : null}
-
-          {result.status === "wajib-zakat" ? (
-            <div className="flex flex-col gap-2">
-              <p className="text-sm text-muted">Zakat yang perlu dikeluarkan</p>
-              <p className="font-heading text-2xl font-extrabold text-brand-dark">
-                {formatRupiah(result.zakatIdr)}
-              </p>
-              <p className="text-sm text-muted">Total harta: {formatRupiah(result.totalHartaIdr)}</p>
-            </div>
-          ) : null}
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            className="rounded-xl bg-brand px-6 py-3 font-heading text-sm font-bold text-white transition hover:bg-brand-dark"
+          >
+            Hitung Zakat
+          </button>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="rounded-xl border border-line bg-white px-6 py-3 font-heading text-sm font-bold text-ink transition hover:bg-surface"
+          >
+            Reset
+          </button>
         </div>
+      </form>
+
+      <div className="mt-6 rounded-xl border border-line bg-surface p-5" aria-live="polite">
+        <p className="font-heading text-base font-bold text-ink">Hasil Perhitungan</p>
+
+        {result === null ? (
+          <p className="mt-2 text-sm leading-6 text-muted">
+            Isi form kalkulator dan klik &quot;Hitung Zakat&quot; untuk melihat hasil perhitungan zakat Anda
+          </p>
+        ) : null}
+
+        {result?.status === "belum-mencapai-nisab" ? (
+          <div className="mt-2 flex flex-col gap-2">
+            <p className="text-sm font-semibold text-ink">Harta belum mencapai nisab</p>
+            <p className="text-sm text-muted">Harta bersih: {formatRupiah(result.hartaBersihIdr)}</p>
+            <p className="text-sm text-muted">Nisab: {formatRupiah(nisabIdr)}</p>
+          </div>
+        ) : null}
+
+        {result?.status === "wajib-zakat" ? (
+          <div className="mt-2 flex flex-col gap-2">
+            <p className="text-sm text-muted">Zakat yang perlu dikeluarkan</p>
+            <p className="font-heading text-2xl font-extrabold text-brand-dark">
+              {formatRupiah(result.zakatIdr)}
+            </p>
+            <p className="text-sm text-muted">Harta bersih: {formatRupiah(result.hartaBersihIdr)}</p>
+          </div>
+        ) : null}
       </div>
     </div>
   );

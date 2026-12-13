@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, NewspaperIcon } from "@/components/ui/icons";
 import { MediaPlaceholder } from "./MediaPlaceholder";
 
 type NewsCardProps = {
@@ -20,8 +20,12 @@ export function NewsCard({
   date,
 }: NewsCardProps) {
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <MediaPlaceholder label={imageLabel} className="aspect-[16/9] w-full" />
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-t-4 border-line border-t-brand bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <MediaPlaceholder
+        label={imageLabel}
+        icon={<NewspaperIcon className="size-16" />}
+        className="aspect-[16/9] w-full"
+      />
       <div className="flex flex-1 flex-col gap-3 p-6">
         <p className="font-heading text-xs font-bold uppercase tracking-[0.6px] text-brand">
           {category}

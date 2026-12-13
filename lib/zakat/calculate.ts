@@ -1,34 +1,22 @@
-import type { ZakatConfig } from "./config";
+import { zakatConfig } from "./config";
 
-export type ZakatAssets = {
-  nilaiUangIdr: number;
-  beratEmasGram: number;
-};
+export const nisabIdr = zakatConfig.nisabGoldGrams * zakatConfig.goldPricePerGramIdr;
 
 export type ZakatResult =
-  | { status: "belum-final" }
-  | { status: "belum-mencapai-nisab"; totalHartaIdr: number; nisabIdr: number }
-  | { status: "wajib-zakat"; totalHartaIdr: number; nisabIdr: number; zakatIdr: number };
+  | { status: "belum-mencapai-nisab"; hartaBersihIdr: number }
+  | { status: "wajib-zakat"; hartaBersihIdr: number; zakatIdr: number };
 
-export function calculateZakat(assets: ZakatAssets, config: ZakatConfig): ZakatResult {
-  const { isVerified, goldPricePerGramIdr, nisabGoldGrams, zakatRate } = config;
+export function calculateZakatMal(hartaIdr: number, utangIdr: number): ZakatResult {
+  const hartaBersihIdr = Math.max(0, hartaIdr - utangIdr);
 
-  if (!isVerified || goldPricePerGramIdr === null || nisabGoldGrams === null || zakatRate === null) {
-    return { status: "belum-final" };
-  }
-
-  const totalHartaIdr = assets.nilaiUangIdr + assets.beratEmasGram * goldPricePerGramIdr;
-  const nisabIdr = nisabGoldGrams * goldPricePerGramIdr;
-
-  if (totalHartaIdr < nisabIdr) {
-    return { status: "belum-mencapai-nisab", totalHartaIdr, nisabIdr };
+  if (hartaBersihIdr < nisabIdr) {
+    return { status: "belum-mencapai-nisab", hartaBersihIdr };
   }
 
   return {
     status: "wajib-zakat",
-    totalHartaIdr,
-    nisabIdr,
-    zakatIdr: totalHartaIdr * zakatRate,
+    hartaBersihIdr,
+    zakatIdr: hartaBersihIdr * zakatConfig.zakatRate,
   };
 }
 
@@ -44,9 +32,4 @@ export function formatRupiahDigits(raw: string) {
 
 export function parseRupiahDigits(raw: string) {
   return raw === "" ? 0 : Number(raw);
-}
-
-export function parseGramInput(raw: string) {
-  const value = Number(raw.replace(",", "."));
-  return Number.isFinite(value) && value > 0 ? value : 0;
 }
