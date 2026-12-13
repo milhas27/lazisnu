@@ -76,7 +76,7 @@ export default function TentangPage() {
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft font-heading text-sm font-bold text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                     {index + 1}
                   </span>
-                  <span className="text-sm leading-6 text-ink">{mission}</span>
+                  <span className="text-base leading-7 text-ink">{mission}</span>
                 </li>
               ))}
             </ol>
