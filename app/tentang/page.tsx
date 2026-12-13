@@ -9,6 +9,32 @@ export const metadata: Metadata = {
 
 const PLACEHOLDER = "Menunggu data resmi";
 
+const SOURCE_URL = "https://www.nucare.id/";
+
+const vision = "Menjadi lembaga filantropi Islam yang terkemuka.";
+
+const missions = [
+  "Mengedukasi dan menghimpun infak, sedekah, serta dana abadi berbasis digital untuk kegiatan investasi sosial.",
+  "Menjadi mitra strategis pilihan dalam berkolaborasi dan menjalankan kegiatan sosial.",
+  "Menyediakan program peningkatan kualitas SDM agar lahir tenaga intelektual, teknokrat, dan wirausahawan yang unggul.",
+  "Menggerakkan sektor riil dan pelaku UMKM melalui rantai pasok yang berdampak pada ekonomi desa, dengan memanfaatkan dana ZISWAF produktif.",
+  "Membentuk badan usaha milik komunitas berbentuk investment holding company dengan standar kelas dunia.",
+];
+
+const history = [
+  { year: "2004", text: "LAZISNU berdiri sebagai amanat Muktamar ke-31 NU." },
+  { year: "2005", text: "Dikukuhkan secara formal melalui Surat Keputusan Menteri Agama." },
+  { year: "2016", text: "Melakukan rebranding menjadi NU Care-LAZISNU dan memperoleh izin operasional sebagai LAZ nasional." },
+  { year: "2017", text: "Menerapkan standar manajemen mutu ISO 9001:2015 dan meluncurkan Gerakan Koin NU." },
+  { year: "2018", text: "Membentuk satuan tugas NU Peduli untuk kemanusiaan." },
+  { year: "2019", text: "Meluncurkan program 9 Saka Kampung Nusantara." },
+  { year: "2020", text: "Membentuk Satgas NU Peduli Cegah Covid-19." },
+  { year: "2021", text: "Menginisiasi program Ekonomi Bangkit bagi masyarakat terdampak Covid-19." },
+  { year: "2022", text: "Memulai kepengurusan baru periode 2022-2027 dan meluncurkan program Pesantren Hijau." },
+  { year: "2023", text: "Menginisiasi program Bina Ternak Nusantara dan sertifikasi amil." },
+  { year: "2024", text: "Menginisiasi koperasi unit amil, pengembangan platform filantropi NU, dan pendirian LSP LAZISNU." },
+];
+
 const orgStructure = [
   { role: "Ketua", name: null },
   { role: "Sekretaris", name: null },
@@ -32,15 +58,15 @@ export default function TentangPage() {
             <h2 id="visi-misi-title" className="font-heading text-xl font-bold text-ink">
               Visi
             </h2>
-            <p className="mt-4 rounded-xl border border-dashed border-line bg-surface p-5 text-sm text-muted">
-              Rumusan visi resmi belum tersedia.
-            </p>
+            <p className="mt-4 text-base leading-7 text-ink">{vision}</p>
           </article>
           <article className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
             <h2 className="font-heading text-xl font-bold text-ink">Misi</h2>
-            <p className="mt-4 rounded-xl border border-dashed border-line bg-surface p-5 text-sm text-muted">
-              Rumusan misi resmi belum tersedia.
-            </p>
+            <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-ink">
+              {missions.map((mission) => (
+                <li key={mission}>{mission}</li>
+              ))}
+            </ol>
           </article>
         </section>
 
@@ -48,8 +74,20 @@ export default function TentangPage() {
           <h2 id="sejarah-title" className="font-heading text-xl font-bold text-ink">
             Sejarah Lembaga
           </h2>
-          <p className="mt-4 rounded-xl border border-dashed border-line bg-surface p-5 text-sm text-muted">
-            {PLACEHOLDER}. Riwayat berdirinya lembaga akan ditampilkan setelah dokumen resmi tersedia.
+          <ol className="mt-6 space-y-4">
+            {history.map((item) => (
+              <li key={item.year} className="grid gap-1 sm:grid-cols-[88px_1fr] sm:gap-6">
+                <span className="font-heading text-sm font-bold text-brand">{item.year}</span>
+                <span className="text-sm leading-6 text-ink">{item.text}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-xs text-muted">
+            Sumber: profil NU Care-LAZISNU pusat,{" "}
+            <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
+              nucare.id
+            </a>
+            . Riwayat ini merupakan sejarah lembaga pusat dan bukan catatan khusus LAZISNU Kabupaten Pati.
           </p>
         </section>
 
