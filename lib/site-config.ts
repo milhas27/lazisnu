@@ -21,7 +21,7 @@ export const siteConfig = {
 
 export const navigation: NavItem[] = [
   { label: "Beranda", href: "/" },
-  { label: "Profil", children: [{ label: "Tentang Kami", href: "/tentang" }] },
+  { label: "Profil", href: "/tentang" },
   { label: "Program", href: "/program" },
   {
     label: "Layanan ZISWAF",

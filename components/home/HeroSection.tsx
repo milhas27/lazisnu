@@ -27,14 +27,12 @@ export function HeroSection() {
           </p>
 
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-            <button
-              type="button"
-              disabled
-              title="Segera tersedia"
-              className="inline-flex h-12 items-center justify-center rounded-lg bg-accent px-6 font-heading text-sm font-semibold text-ink disabled:cursor-not-allowed disabled:opacity-70"
+            <Link
+              href="/layanan-ziswaf"
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-accent px-6 font-heading text-sm font-semibold text-ink transition hover:opacity-90"
             >
               Donasi Sekarang
-            </button>
+            </Link>
             <Link
               href="/program"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-brand px-6 font-heading text-sm font-semibold text-brand transition hover:bg-brand-soft"

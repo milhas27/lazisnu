@@ -118,14 +118,14 @@ function MobileMenu({
           ),
         )}
       </nav>
-      <button
-        type="button"
-        disabled
-        className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-white disabled:cursor-not-allowed"
+      <Link
+        href="/masuk"
+        onClick={onNavigate}
+        className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-white transition hover:bg-brand-dark"
       >
         <UserIcon className="size-3" />
         Masuk
-      </button>
+      </Link>
     </div>
   );
 }
@@ -152,15 +152,14 @@ export function SiteHeader() {
         <div className="flex items-center gap-4">
           <DesktopNav pathname={pathname} />
 
-          <button
-            type="button"
-            disabled
-            title="Segera tersedia"
-            className="hidden h-10 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white disabled:cursor-not-allowed xl:inline-flex"
+          <Link
+            href="/masuk"
+            aria-current={isActive(pathname, "/masuk") ? "page" : undefined}
+            className="hidden h-10 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-white transition hover:bg-brand-dark xl:inline-flex"
           >
             <UserIcon className="size-3" />
             Masuk
-          </button>
+          </Link>
 
           <button
             type="button"
