@@ -55,10 +55,14 @@ export default function TentangPage() {
 
       <div className="mx-auto w-full max-w-[1280px] space-y-10 px-5 py-14 md:px-8 md:py-20">
         <section aria-labelledby="visi-title" className="space-y-6">
-          <article className="rounded-2xl bg-brand p-8 text-white shadow-sm md:p-12">
-            <h2 id="visi-title" className="font-heading text-2xl font-bold text-white md:text-3xl">Visi</h2>
-            <p className="mt-4 text-base leading-7 text-white md:text-lg md:leading-8">{vision}</p>
-          </article>
+          <div>
+            <div className="rounded-3xl bg-brand p-8 text-center text-white shadow-sm">
+              <h2 id="visi-title" className="font-heading text-2xl font-bold text-white md:text-3xl">Visi</h2>
+            </div>
+            <div className="mt-4 rounded-3xl bg-surface p-8 text-center ring-1 ring-line">
+              <p className="text-base leading-7 text-ink md:text-lg md:leading-8">{vision}</p>
+            </div>
+          </div>
           <div>
             <div className="rounded-3xl bg-brand p-8 text-center text-white shadow-sm">
               <h2 className="font-heading text-2xl font-bold text-white md:text-3xl">Misi</h2>
