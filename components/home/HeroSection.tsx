@@ -17,7 +17,7 @@ const heroSlides: HeroSlide[] = [
     tagline: {
       before: "Menebar Kebaikan, ",
       highlight: "Menguatkan Kemandirian Umat",
-      after: " di Pati.",
+      after: " di Pati",
     },
   },
   {
@@ -26,7 +26,7 @@ const heroSlides: HeroSlide[] = [
     tagline: {
       before: "Amanah Mengelola Zakat, ",
       highlight: "Infak, dan Sedekah",
-      after: ".",
+      after: "",
     },
   },
   {
@@ -35,7 +35,7 @@ const heroSlides: HeroSlide[] = [
     tagline: {
       before: "Profesional dan Transparan ",
       highlight: "untuk Mustahik",
-      after: " di Kabupaten Pati.",
+      after: " di Kabupaten Pati",
     },
   },
 ];
@@ -179,16 +179,6 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="flex min-w-0 justify-start lg:justify-end lg:self-end">
-          <div className="w-full rounded-2xl border border-line bg-white p-5 text-ink shadow-lg sm:w-64">
-            <p className="font-heading text-2xl font-extrabold text-brand-dark">
-              Belum tersedia
-            </p>
-            <p className="mt-1 text-sm leading-5 text-muted">
-              Statistik penyaluran akan ditampilkan setelah data resmi tersedia.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
