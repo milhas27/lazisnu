@@ -82,6 +82,21 @@ export const asnafCategories: AsnafCategory[] = [
 
 export const distributionHistory: DistributionRecord[] = [];
 
+export type ProgramDistribution = {
+  id: string;
+  program: string;
+  amount: string;
+  share: string;
+};
+
+export const programDistributionSimulation: ProgramDistribution[] = [
+  { id: "cerdas", program: "NU Care Cerdas", amount: "Rp2.750.000", share: "30%" },
+  { id: "berdaya", program: "NU Care Berdaya", amount: "Rp2.000.000", share: "22%" },
+  { id: "sehat", program: "NU Care Sehat", amount: "Rp1.908.500", share: "21%" },
+  { id: "damai", program: "NU Care Damai", amount: "Rp1.500.000", share: "16%" },
+  { id: "hijau", program: "NU Care Hijau", amount: "Rp1.000.000", share: "11%" },
+];
+
 export const auditItems: AuditItem[] = [
   { id: "laporan-keuangan", label: "Laporan keuangan", status: null },
   { id: "laporan-kegiatan", label: "Laporan kegiatan", status: null },

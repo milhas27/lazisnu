@@ -2,6 +2,7 @@ import {
   auditItems,
   distributionHistory,
   fundSummaries,
+  programDistributionSimulation,
   summaryMetrics,
 } from "@/lib/transparency/data";
 import { SectionHeading } from "./SectionHeading";
@@ -95,6 +96,31 @@ export function TransparencySection() {
                 </table>
               </div>
             )}
+            <div className="mt-8">
+              <p className="text-sm font-semibold text-brand-dark">
+                Simulasi sementara, bukan data penyaluran resmi
+              </p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[420px] text-left text-sm">
+                  <thead className="border-b border-line text-muted">
+                    <tr>
+                      <th className="py-3 pr-4 font-semibold">Program</th>
+                      <th className="py-3 pr-4 font-semibold">Nominal</th>
+                      <th className="py-3 font-semibold">Porsi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {programDistributionSimulation.map((item) => (
+                      <tr key={item.id} className="border-b border-line">
+                        <td className="py-3 pr-4 font-semibold text-ink">{item.program}</td>
+                        <td className="py-3 pr-4 text-ink">{item.amount}</td>
+                        <td className="py-3 text-ink">{item.share}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
