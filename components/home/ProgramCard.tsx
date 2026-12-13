@@ -3,22 +3,27 @@ import { MediaPlaceholder } from "./MediaPlaceholder";
 type ProgramCardProps = {
   imageLabel: string;
   title: string;
-  description: string;
   progress: number | null;
 };
 
 export function ProgramCard({
   imageLabel,
   title,
-  description,
   progress,
 }: ProgramCardProps) {
   return (
-    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-      <MediaPlaceholder label={imageLabel} className="aspect-[16/9] w-full" />
+    <article
+      tabIndex={0}
+      className="group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-xl focus-visible:-translate-y-1.5 focus-visible:border-brand focus-visible:shadow-xl focus-visible:outline-none active:scale-[0.98]"
+    >
+      <div className="overflow-hidden">
+        <MediaPlaceholder
+          label={imageLabel}
+          className="aspect-[16/9] w-full transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <h3 className="font-heading text-lg font-bold leading-snug text-ink">{title}</h3>
-        <p className="text-sm leading-6 text-muted">{description}</p>
+        <h3 className="font-heading text-lg font-bold leading-snug text-ink transition-colors group-hover:text-brand">{title}</h3>
 
         <div className="mt-auto flex flex-col gap-2 pt-4">
           {progress === null ? (

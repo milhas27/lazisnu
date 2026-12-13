@@ -1,14 +1,20 @@
 export type Program = {
   imageLabel: string;
   title: string;
-  description: string;
   progress: number | null;
 };
 
-// Judul dan deskripsi masih placeholder; progres null berarti belum ada data resmi.
-export const programs: Program[] = Array.from({ length: 5 }, (_, index) => ({
+const titles = [
+  "NU Care Cerdas",
+  "NU Care Berdaya",
+  "NU Care Sehat",
+  "NU Care Damai",
+  "NU Care Hijau",
+];
+
+// Progres null berarti belum ada data resmi.
+export const programs: Program[] = titles.map((title, index) => ({
   imageLabel: `Placeholder gambar program ${index + 1}`,
-  title: `Nama Program Strategis ${index + 1}`,
-  description: "Deskripsi program menunggu data resmi dari LAZISNU Kabupaten Pati.",
+  title,
   progress: null,
 }));
