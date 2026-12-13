@@ -48,11 +48,11 @@ export function ProgramCard({
                 className="h-2 w-full overflow-hidden rounded-full bg-brand-soft"
               >
                 <div
-                  className="h-full rounded-full bg-brand transition-[width] duration-500"
+                  className="h-full rounded-full bg-accent transition-[width] duration-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <p className="text-xs font-semibold text-brand">{progress}%</p>
+              <p className="text-xs font-bold text-brand-dark">{progress}%</p>
             </>
           )}
         </div>
