@@ -60,7 +60,7 @@ export default function TentangPage() {
             <p className="mt-4 text-base leading-7 text-white md:text-lg md:leading-8">{vision}</p>
           </article>
           <div>
-            <h2 className="font-heading text-2xl font-bold text-ink md:text-3xl">Misi</h2>
+            <h2 className="text-center font-heading text-2xl font-bold text-ink md:text-3xl">Misi</h2>
             <ol className="mt-4 grid gap-4 md:grid-cols-2">
               {missions.map((mission, index) => (
                 <li
