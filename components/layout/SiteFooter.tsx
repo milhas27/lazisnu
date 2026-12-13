@@ -47,7 +47,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-brand-edge bg-brand-deep text-white">
       <div className="mx-auto max-w-[1280px] px-5 pt-12 md:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_1fr_1fr_1fr] lg:gap-8">
           <section className="space-y-5">
             <div className="flex items-center gap-4">
               <Image
@@ -57,8 +57,10 @@ export function SiteFooter() {
                 height={276}
                 className="h-[69px] w-auto shrink-0"
               />
-              <div>
-                <p className="text-xl font-bold leading-tight">{siteConfig.brandName}</p>
+              <div className="min-w-0">
+                <p className="whitespace-nowrap text-sm font-bold leading-tight min-[400px]:text-base md:text-lg lg:text-base xl:text-xl">
+                  {siteConfig.brandName}
+                </p>
                 <p className="text-xs font-semibold uppercase tracking-[0.6px]">
                   {siteConfig.footerSubtitle}
                 </p>
