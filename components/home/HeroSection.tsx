@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { siteConfig } from "@/lib/site-config";
 
@@ -44,13 +45,7 @@ export function HeroSection() {
         </div>
 
         <div className="relative min-w-0">
-          <div
-            role="img"
-            aria-label="Placeholder foto hero, menunggu aset resmi"
-            className="flex aspect-[4/3] w-full items-center justify-center rounded-3xl border border-dashed border-brand/40 bg-white text-sm font-semibold uppercase tracking-[0.6px] text-brand/70"
-          >
-            Foto hero menunggu aset resmi
-          </div>
+          <HeroCarousel />
 
           <div className="mt-4 rounded-2xl border border-line bg-white p-5 shadow-lg sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0 sm:w-64">
             <p className="font-heading text-2xl font-extrabold text-brand-dark">
