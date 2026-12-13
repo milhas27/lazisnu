@@ -6,14 +6,12 @@
   --color-brand-deep: #04512d;
   --color-brand-edge: #2e814c;
   --color-brand-icon: #065f46;
-  --color-brand-soft: #e4f6ea;
+  --color-brand-soft: #e9ffe9;
   --color-accent: #f59e0b;
-  --color-accent-soft: #fef3c7;
-  --color-accent-deep: #b45309;
   --color-ink: #0f172a;
-  --color-muted: #5b6676;
-  --color-line: #e5e0d3;
-  --color-surface: #fbf6ec;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-surface: #f8fafc;
   --color-copyright: #d5e3fc;
 
   --font-sans: var(--font-inter);

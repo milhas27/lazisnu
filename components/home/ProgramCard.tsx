@@ -16,7 +16,7 @@ export function ProgramCard({
   return (
     <article
       tabIndex={0}
-      className="group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-xl focus-visible:-translate-y-1.5 focus-visible:border-brand focus-visible:shadow-xl focus-visible:outline-none active:scale-[0.98]"
+      className="group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-t-4 border-line border-t-brand bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-xl focus-visible:-translate-y-1.5 focus-visible:border-brand focus-visible:shadow-xl focus-visible:outline-none active:scale-[0.98]"
     >
       <div className="overflow-hidden">
         <MediaPlaceholder
