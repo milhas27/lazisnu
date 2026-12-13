@@ -1,6 +1,5 @@
 import {
   auditItems,
-  asnafCategories,
   distributionHistory,
   fundSummaries,
   summaryMetrics,
@@ -63,32 +62,6 @@ export function TransparencySection() {
               </tbody>
             </table>
           </div>
-        </div>
-
-        <div className="mt-10 rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
-          <h3 className="font-heading text-xl font-bold text-ink">Distribusi Dana per Asnaf</h3>
-          <p className="mt-2 text-sm leading-6 text-muted">
-            Persentase distribusi akan ditampilkan setelah data penyaluran resmi tersedia.
-          </p>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {asnafCategories.map((asnaf, index) => (
-              <li key={asnaf.id} className="rounded-xl border border-line bg-surface p-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft font-heading text-sm font-bold text-brand-dark">
-                    {index + 1}
-                  </span>
-                  <p className="font-heading text-sm font-bold text-ink">{asnaf.name}</p>
-                </div>
-                <div
-                  className="mt-4 h-2 w-full rounded-full border border-dashed border-line"
-                  aria-hidden="true"
-                />
-                <p className="mt-2 text-xs text-muted">
-                  {asnaf.percentage === null ? PLACEHOLDER : `${asnaf.percentage}%`}
-                </p>
-              </li>
-            ))}
-          </ol>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
