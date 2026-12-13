@@ -2,6 +2,7 @@ import {
   auditItems,
   asnafCategories,
   distributionHistory,
+  fundSummaries,
   summaryMetrics,
 } from "@/lib/transparency/data";
 import { SectionHeading } from "./SectionHeading";
@@ -37,6 +38,32 @@ export function TransparencySection() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-10 rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
+          <h3 className="font-heading text-xl font-bold text-ink">Ringkasan Keuangan Oktober 2026</h3>
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead className="border-b border-line text-muted">
+                <tr>
+                  <th className="py-3 pr-4 font-semibold">Sumber dana</th>
+                  <th className="py-3 pr-4 font-semibold">Pemasukan</th>
+                  <th className="py-3 pr-4 font-semibold">Pengeluaran</th>
+                  <th className="py-3 font-semibold">Saldo</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fundSummaries.map((fund) => (
+                  <tr key={fund.id} className="border-b border-line">
+                    <td className="py-3 pr-4 font-semibold text-ink">{fund.fund}</td>
+                    <td className="py-3 pr-4 text-ink">{fund.income}</td>
+                    <td className="py-3 pr-4 text-ink">{fund.expense}</td>
+                    <td className="py-3 text-ink">{fund.balance ?? PLACEHOLDER}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <div className="mt-10 rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
           <h3 className="font-heading text-xl font-bold text-ink">Distribusi Dana per Asnaf</h3>
