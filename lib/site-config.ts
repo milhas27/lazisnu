@@ -61,7 +61,7 @@ export const paymentChannels: PaymentChannel[] = [
 
 export const socialLinks: Record<SocialKey, string | null> = {
   facebook: null,
-  instagram: null,
+  instagram: "https://www.instagram.com/lazisnupati.official/",
   youtube: null,
   tiktok: null,
 };

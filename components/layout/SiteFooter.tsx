@@ -22,9 +22,19 @@ const footerLinks = [
   ...navigation.flatMap((item) => (item.children ? item.children : [{ label: item.label, href: item.href }])),
 ];
 
-const socialItems: { key: SocialKey; label: string; Icon: typeof FacebookIcon }[] = [
+const socialItems: {
+  key: SocialKey;
+  label: string;
+  ariaLabel?: string;
+  Icon: typeof FacebookIcon;
+}[] = [
   { key: "facebook", label: "Facebook", Icon: FacebookIcon },
-  { key: "instagram", label: "Instagram", Icon: InstagramIcon },
+  {
+    key: "instagram",
+    label: "Instagram",
+    ariaLabel: "Instagram NU CARE–LAZISNU Kabupaten Pati",
+    Icon: InstagramIcon,
+  },
   { key: "youtube", label: "YouTube", Icon: YoutubeIcon },
   { key: "tiktok", label: "TikTok", Icon: TiktokIcon },
 ];
@@ -95,7 +105,7 @@ export function SiteFooter() {
               Ikuti kabar kegiatan dan penyaluran filantropi melalui media resmi:
             </p>
             <ul className="flex gap-3">
-              {socialItems.map(({ key, label, Icon }) => {
+              {socialItems.map(({ key, label, ariaLabel, Icon }) => {
                 const url = socialLinks[key];
                 return (
                   <li key={key}>
@@ -104,7 +114,7 @@ export function SiteFooter() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${label} LAZISNU Pati`}
+                        aria-label={ariaLabel ?? `${label} LAZISNU Pati`}
                         className={`${socialClass} hover:bg-brand-edge`}
                       >
                         <Icon className="size-4" />
