@@ -19,7 +19,7 @@ export default function ZakatPage() {
         ]}
         eyebrow="Layanan ZISWAF"
         title="Kalkulator Zakat"
-        description="Hitung estimasi zakat dari penghasilan, emas dan tabungan, atau perdagangan. Nominal zakat final belum ditampilkan sampai parameter resmi terverifikasi."
+        description="Hitung zakat dari total harta dikurangi utang, dengan nisab 85 gram emas dan tarif 2,5%."
       />
 
       <div className="bg-surface">

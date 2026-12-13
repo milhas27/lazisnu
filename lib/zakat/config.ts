@@ -1,9 +1,6 @@
-// Seluruh nilai null menandakan ketentuan belum diverifikasi. Kalkulator tidak menampilkan nominal zakat selama isVerified bernilai false.
+// Nilai mengacu pada kalkulator nucare.id (harga emas update 10 Desember 2026) dan perlu diperbarui berkala.
 export const zakatConfig = {
-  isVerified: false,
-  goldPricePerGramIdr: null as number | null,
-  nisabGoldGrams: null as number | null,
-  zakatRate: null as number | null,
+  goldPricePerGramIdr: 2167056,
+  nisabGoldGrams: 85,
+  zakatRate: 0.025,
 };
-
-export type ZakatConfig = typeof zakatConfig;
