@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { HistoryTimeline } from "@/components/tentang/HistoryTimeline";
 import { organizationContact, siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -53,35 +54,43 @@ export default function TentangPage() {
       />
 
       <div className="mx-auto w-full max-w-[1280px] space-y-10 px-5 py-14 md:px-8 md:py-20">
-        <section aria-labelledby="visi-misi-title" className="grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
-            <h2 id="visi-misi-title" className="font-heading text-xl font-bold text-ink">
-              Visi
-            </h2>
-            <p className="mt-4 text-base leading-7 text-ink">{vision}</p>
+        <section aria-labelledby="visi-misi-title" className="space-y-6">
+          <h2 id="visi-misi-title" className="sr-only">
+            Visi dan Misi
+          </h2>
+          <article className="relative overflow-hidden rounded-2xl bg-brand p-8 text-white shadow-sm md:p-12">
+            <p className="font-heading text-sm font-bold uppercase tracking-widest text-white/80">Visi</p>
+            <p className="mt-4 max-w-3xl font-heading text-2xl font-bold leading-snug md:text-3xl">{vision}</p>
+            <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-10 font-heading text-[200px] leading-none text-white/10">
+              &ldquo;
+            </span>
           </article>
-          <article className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
-            <h2 className="font-heading text-xl font-bold text-ink">Misi</h2>
-            <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-ink">
-              {missions.map((mission) => (
-                <li key={mission}>{mission}</li>
+          <div>
+            <p className="font-heading text-sm font-bold uppercase tracking-widest text-brand">Misi</p>
+            <ol className="mt-4 grid gap-4 md:grid-cols-2">
+              {missions.map((mission, index) => (
+                <li
+                  key={mission}
+                  className="group flex gap-4 rounded-2xl border border-line bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-md"
+                >
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft font-heading text-sm font-bold text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                    {index + 1}
+                  </span>
+                  <span className="text-sm leading-6 text-ink">{mission}</span>
+                </li>
               ))}
             </ol>
-          </article>
+          </div>
         </section>
 
-        <section aria-labelledby="sejarah-title" className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
+        <section aria-labelledby="sejarah-title" className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-10">
           <h2 id="sejarah-title" className="font-heading text-xl font-bold text-ink">
             Sejarah Lembaga
           </h2>
-          <ol className="mt-6 space-y-4">
-            {history.map((item) => (
-              <li key={item.year} className="grid gap-1 sm:grid-cols-[88px_1fr] sm:gap-6">
-                <span className="font-heading text-sm font-bold text-brand">{item.year}</span>
-                <span className="text-sm leading-6 text-ink">{item.text}</span>
-              </li>
-            ))}
-          </ol>
+          <p className="mt-2 text-sm text-muted">Pilih tahun untuk melihat peristiwanya.</p>
+          <div className="mt-6">
+            <HistoryTimeline items={history} />
+          </div>
           <p className="mt-6 text-xs text-muted">
             Sumber: profil NU Care-LAZISNU pusat,{" "}
             <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
