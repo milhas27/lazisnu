@@ -83,6 +83,10 @@ const monthFormatter = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
   timeZone: "UTC",
 });
+const chartMonthFormatter = new Intl.DateTimeFormat("id-ID", {
+  month: "short",
+  timeZone: "UTC",
+});
 
 const isYearId = (id: string) => /^\d{4}$/.test(id);
 const isMonthId = (id: string) => /^\d{4}-\d{2}$/.test(id);
@@ -91,6 +95,10 @@ function formatPeriodId(id: string) {
   if (isMonthId(id)) return monthFormatter.format(new Date(`${id}-01T00:00:00Z`));
   if (isYearId(id)) return `Tahun ${id}`;
   return id === "all" ? "Semua periode" : "-";
+}
+
+function formatChartMonth(id: string) {
+  return chartMonthFormatter.format(new Date(`${id}-01T00:00:00Z`));
 }
 
 const formatValue = (item: SummaryItem) =>
@@ -413,7 +421,7 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
   const trend = trendFor(dataset.monthlyTrend, period.periodId);
   const trendBars = trend.map((month) => ({
     id: month.periodId,
-    label: formatPeriodId(month.periodId),
+    label: formatChartMonth(month.periodId),
     value: month.categories
       .filter((item) => categoryId === "" || item.categoryId === categoryId)
       .reduce((sum, item) => sum + item.contribution, 0),
