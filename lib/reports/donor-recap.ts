@@ -2,8 +2,9 @@
 // Proyek ini belum memiliki sumber data donatur nyata, skema basis data,
 // migrasi, maupun kebijakan RLS. Jangan diperlakukan sebagai data resmi.
 //
-// Kunci donatur hanya dipakai di server untuk deduplikasi, lalu dibuang.
-// Hasil yang diekspor hanya berisi agregat, tanpa identitas apa pun.
+// Kunci donatur, status persetujuan, dan pilihan anonim hanya dipakai di server.
+// Hasil yang diekspor hanya berisi agregat; nama demo muncul hanya bila donatur
+// menyetujui publikasi dan tidak memilih anonim.
 import "server-only";
 
 import {
@@ -26,8 +27,10 @@ export type CategoryAggregate = {
   contribution: number;
 };
 
-// Baris kelompok (jenis donatur + kategori), bukan baris per orang.
-export type DonorAggregateRow = {
+// Baris publik per kategori: satu donatur demo yang menyetujui publikasi, atau
+// gabungan donatur berlabel "Hamba Allah" / "Donatur Anonim" per jenis donatur.
+export type DonorPublicRow = {
+  displayName: string;
   donorType: DonorType;
   transactionCount: number;
   totalContribution: number;
@@ -50,7 +53,7 @@ export type DonorPeriodAggregate = {
   activeDonors: number;
   transactionCount: number;
   categories: CategoryAggregate[];
-  rows: DonorAggregateRow[];
+  rows: DonorPublicRow[];
 };
 
 export type DonorRecapDataset = {
@@ -81,11 +84,20 @@ const donorCategories = categories.flatMap((category) =>
 const donorTypes: DonorType[] = ["individu", "lembaga"];
 
 // 60 donatur sintetis: 36 aktif sejak bulan pertama, sisanya bergabung bertahap.
-const demoDonors = Array.from({ length: 60 }, (_, key) => ({
-  key,
-  type: (key % 5 === 4 ? "lembaga" : "individu") as DonorType,
-  joinIndex: key < 36 ? 0 : Math.min(key - 35, periods.length - 1),
-}));
+// Nama, persetujuan, dan pilihan anonim seluruhnya sintetis.
+const demoDonors = Array.from({ length: 60 }, (_, key) => {
+  const type: DonorType = key % 5 === 4 ? "lembaga" : "individu";
+  const organizationsSoFar = Math.floor((key + 1) / 5);
+  const sequence = type === "lembaga" ? organizationsSoFar : key + 1 - organizationsSoFar;
+  return {
+    key,
+    type,
+    joinIndex: key < 36 ? 0 : Math.min(key - 35, periods.length - 1),
+    name: `${type === "lembaga" ? "Lembaga" : "Donatur"} Demo ${String(sequence).padStart(2, "0")}`,
+    publicationConsent: key % 3 !== 0,
+    anonymous: key % 7 === 3,
+  };
+});
 
 function buildLedger() {
   const ledger: DemoTransaction[] = [];
@@ -148,25 +160,42 @@ function aggregateCategories(transactions: DemoTransaction[]): CategoryAggregate
   });
 }
 
-function aggregateRows(transactions: DemoTransaction[]): DonorAggregateRow[] {
+// Pilihan anonim selalu didahulukan, sekalipun ada persetujuan publikasi.
+// groupKey bersifat internal dan tidak boleh ikut dikembalikan.
+function publicIdentity(donorKey: number) {
+  const donor = demoDonors[donorKey];
+  if (donor.anonymous) return { groupKey: "anonymous", displayName: "Hamba Allah" };
+  if (!donor.publicationConsent) return { groupKey: "no-consent", displayName: "Donatur Anonim" };
+  return { groupKey: `donor:${donor.key}`, displayName: donor.name };
+}
+
+function aggregateRows(transactions: DemoTransaction[]): DonorPublicRow[] {
   return donorTypes.flatMap((donorType) =>
     donorCategories.flatMap(({ id, label }) => {
       const matching = transactions.filter(
         (transaction) => transaction.donorType === donorType && transaction.categoryId === id,
       );
-      if (matching.length === 0) return [];
-      return [
-        {
+      const groups = new Map<string, { displayName: string; entries: DemoTransaction[] }>();
+      for (const transaction of matching) {
+        const { groupKey, displayName } = publicIdentity(transaction.donorKey);
+        const group = groups.get(groupKey);
+        if (group) group.entries.push(transaction);
+        else groups.set(groupKey, { displayName, entries: [transaction] });
+      }
+
+      return [...groups.values()]
+        .sort((a, b) => a.displayName.localeCompare(b.displayName, "id-ID"))
+        .map(({ displayName, entries }) => ({
+          displayName,
           donorType,
           categoryId: id,
           categoryLabel: label,
-          donorCount: countDonors(matching),
-          transactionCount: matching.length,
-          totalContribution: sumAmounts(matching),
+          donorCount: countDonors(entries),
+          transactionCount: entries.length,
+          totalContribution: sumAmounts(entries),
           // Buku besar tersusun kronologis.
-          lastDonationPeriod: matching[matching.length - 1].periodId,
-        },
-      ];
+          lastDonationPeriod: entries[entries.length - 1].periodId,
+        }));
     }),
   );
 }

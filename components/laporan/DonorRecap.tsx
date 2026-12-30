@@ -15,7 +15,7 @@ type MonthData = DonorRecapDataset["monthlyTrend"][number];
 type AggregateRow = PeriodData["rows"][number];
 
 type TableRow = {
-  group: string;
+  displayName: string;
   type: string;
   donorCount: number;
   transactionCount: number;
@@ -26,7 +26,7 @@ type TableRow = {
 };
 
 type SortKey =
-  | "group"
+  | "displayName"
   | "type"
   | "donorCount"
   | "transactionCount"
@@ -51,9 +51,9 @@ type ExportData = {
 const PAGE_SIZE = 10;
 
 const columns: { key: SortKey; label: string; numeric?: boolean }[] = [
-  { key: "group", label: "Kelompok Donatur (Individu/Lembaga — agregat)" },
-  { key: "type", label: "Jenis" },
-  { key: "donorCount", label: "Jumlah Donatur unik (grup)", numeric: true },
+  { key: "displayName", label: "Nama / Identitas Publik" },
+  { key: "type", label: "Jenis Donatur" },
+  { key: "donorCount", label: "Jumlah Donatur", numeric: true },
   { key: "transactionCount", label: "Jumlah transaksi", numeric: true },
   { key: "totalContribution", label: "Total kontribusi", numeric: true },
   { key: "category", label: "Kategori" },
@@ -65,9 +65,9 @@ const typeLabels: Record<AggregateRow["donorType"], string> = {
   lembaga: "Lembaga",
 };
 
-const demoTitle = "DEMONSTRASI - Rekap Donatur (Agregat)";
+const demoTitle = "DEMONSTRASI - Rekapitulasi Donatur";
 const demoNotice =
-  "Data ilustrasi, bukan laporan resmi LAZISNU Kabupaten Pati. Hanya berisi angka agregat tanpa data pribadi.";
+  "Data ilustrasi, bukan laporan resmi LAZISNU Kabupaten Pati. Nama demo hanya ditampilkan bila persetujuan publikasi diberikan; tidak ada kontak atau data pribadi lainnya.";
 const overlapNotice =
   "Jumlah donatur per kategori dapat tumpang tindih sehingga tidak boleh dijumlahkan.";
 
@@ -135,7 +135,7 @@ function summaryOf(period: PeriodData, categoryId: string): SummaryItem[] {
 }
 
 const toTableRow = (row: AggregateRow): TableRow => ({
-  group: `Kelompok ${typeLabels[row.donorType]} (agregat)`,
+  displayName: row.displayName,
   type: typeLabels[row.donorType],
   donorCount: row.donorCount,
   transactionCount: row.transactionCount,
@@ -203,7 +203,7 @@ async function downloadExcel(data: ExportData) {
   data.rows.forEach((item, index) => {
     const row = sheet.addRow([
       index + 1,
-      item.group,
+      item.displayName,
       item.type,
       item.donorCount,
       item.transactionCount,
@@ -262,7 +262,7 @@ async function downloadPdf(data: ExportData) {
     body: data.rows.length
       ? data.rows.map((item, index) => [
           index + 1,
-          item.group,
+          item.displayName,
           item.type,
           countFormatter.format(item.donorCount),
           countFormatter.format(item.transactionCount),
@@ -432,7 +432,7 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
     .map(toTableRow);
   const rows = scopedRows
     .filter((row) =>
-      [row.group, row.type, row.category, row.lastPeriod]
+      [row.displayName, row.type, row.category, row.lastPeriod]
         .join(" ")
         .toLocaleLowerCase("id-ID")
         .includes(needle),
@@ -466,8 +466,9 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
       <IllustrationNotice />
 
       <p role="note" className="rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-6 text-ink">
-        <strong>Privasi donatur.</strong> Rekap ini hanya menampilkan angka gabungan per kelompok,
-        tanpa nama atau identitas perorangan maupun lembaga.
+        <strong>Privasi donatur.</strong> Nama hanya ditampilkan setelah persetujuan publikasi.
+        Donatur anonim atau tanpa persetujuan ditampilkan sebagai Hamba Allah atau Donatur Anonim;
+        nomor telepon, alamat, email, rekening, dan data pribadi lainnya tidak ditampilkan.
       </p>
 
       <div className={`${cardClass} flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between`}>
@@ -606,14 +607,15 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
 
       <section aria-labelledby="donor-recap-table" className={`${cardClass} min-w-0`}>
         <h2 id="donor-recap-table" className="font-heading text-xl font-bold text-ink">
-          Data Agregat Kelompok Donatur
+          Daftar Donatur dan Rekap Kontribusi
         </h2>
         <p className="mt-2 text-sm text-muted">
-          Setiap baris adalah gabungan satu kelompok, bukan satu donatur. {overlapNotice}
+          Nama individu hanya tampil jika persetujuan publikasi tersedia. Baris anonim dapat
+          merangkum beberapa donatur dengan label yang sama. {overlapNotice}
         </p>
         <div className="mt-5 grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
           <label className={fieldClass}>
-            Cari data agregat
+            Cari nama donatur
             <input
               type="search"
               value={query}
@@ -621,7 +623,7 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
                 setQuery(event.target.value);
                 setPage(1);
               }}
-              placeholder="Jenis, kategori, atau periode"
+              placeholder="Nama tampilan, jenis, kategori, atau periode"
               className={controlClass}
             />
           </label>
@@ -659,7 +661,7 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
         </div>
         <p aria-live="polite" className="mt-4 text-sm text-muted">
           Menampilkan {pageRows.length ? `${start + 1}-${start + pageRows.length}` : 0} dari{" "}
-          {rows.length} baris agregat (total {scopedRows.length}). Halaman {currentPage} dari{" "}
+          {rows.length} baris publik (total {scopedRows.length}). Halaman {currentPage} dari{" "}
           {pageCount}.
         </p>
         <div
@@ -670,7 +672,7 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
         >
           <table className="w-full min-w-[1040px] text-left text-sm">
             <caption className="sr-only">
-              Data agregat kelompok donatur {period.label}, {categoryLabel} (data ilustrasi)
+              Rekap nama publik dan label anonim {period.label}, {categoryLabel} (data ilustrasi)
             </caption>
             <thead className="bg-surface text-muted">
               <tr>
@@ -699,7 +701,7 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
               {pageRows.map((row, index) => (
                 <tr key={start + index} className="align-top">
                   <td className="px-4 py-3">{start + index + 1}</td>
-                  <td className="px-4 py-3">{row.group}</td>
+                  <td className="px-4 py-3">{row.displayName}</td>
                   <td className="px-4 py-3">{row.type}</td>
                   <td className="px-4 py-3 text-right">{countFormatter.format(row.donorCount)}</td>
                   <td className="px-4 py-3 text-right">
