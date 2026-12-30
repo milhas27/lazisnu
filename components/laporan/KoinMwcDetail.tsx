@@ -199,7 +199,7 @@ function Comparison({ data, selectedId }: { data: KoinMwcReport[]; selectedId: s
   return (
     <figure className={`${cardClass} min-w-0`}>
       <figcaption className="font-heading text-lg font-bold text-ink">
-        Pemasukan vs Pengeluaran
+        Pemasukan dan Pengeluaran
       </figcaption>
       <p className="mt-2 text-sm text-muted">
         {data.length} bulan hingga periode terpilih (data ilustrasi).

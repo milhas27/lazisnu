@@ -247,7 +247,7 @@ function Comparison({ data, selectedId }: { data: DisasterReport[]; selectedId: 
   return (
     <figure className={`${cardClass} min-w-0`}>
       <figcaption className="font-heading text-lg font-bold text-ink">
-        Donasi Masuk vs Penyaluran
+        Donasi Masuk dan Penyaluran
       </figcaption>
       <p className="mt-2 text-sm text-muted">
         {data.length} bulan hingga periode terpilih (data ilustrasi).
