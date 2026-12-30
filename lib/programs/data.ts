@@ -5,8 +5,6 @@ import {
   ShieldIcon,
   UsersIcon,
 } from "@/components/ui/icons";
-import { programDistributionSimulation } from "@/lib/transparency/data";
-
 export type Program = {
   imageLabel: string;
   title: string;
@@ -22,16 +20,9 @@ const programDefs = [
   { title: "NU Care Hijau", icon: LeafIcon },
 ];
 
-// Progres mengikuti persentase alokasi dana tersalurkan pada laporan (simulasi).
-export const programs: Program[] = programDefs.map(({ title, icon }, index) => {
-  const distribution = programDistributionSimulation.find(
-    (item) => item.program === title,
-  );
-
-  return {
-    imageLabel: `Placeholder gambar program ${index + 1}`,
-    title,
-    icon,
-    progress: distribution ? parseInt(distribution.share, 10) : null,
-  };
-});
+export const programs: Program[] = programDefs.map(({ title, icon }, index) => ({
+  imageLabel: `Placeholder gambar program ${index + 1}`,
+  title,
+  icon,
+  progress: null,
+}));
