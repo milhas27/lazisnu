@@ -54,7 +54,7 @@ export default async function LaporanBulanPage({ params }: Props) {
           <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {categories.map((category) => {
               const figure = category.flow
-                ? `${formatRupiah(categoryAmounts(category.id, period).income)} pemasukan`
+                ? formatRupiah(categoryAmounts(category.id, period).income)
                 : `${donorCount(period).toLocaleString("id-ID")} donatur`;
               return (
                 <li key={category.id}>

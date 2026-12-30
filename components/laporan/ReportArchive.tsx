@@ -92,7 +92,7 @@ export function ReportArchive({ categoryId }: { categoryId?: CategoryId }) {
                 aria-label={`Buka laporan ${periodLabel(period)}`}
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-brand hover:text-white"
               >
-                {categoryId ? "Buka Laporan" : "Buka Bulan"}
+                {categoryId ? "Buka Laporan" : "Buka arsip"}
                 <ArrowRightIcon className="size-4" />
               </Link>
             </li>
