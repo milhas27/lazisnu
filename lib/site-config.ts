@@ -31,7 +31,7 @@ export const navigation: NavItem[] = [
     ],
   },
   { label: "Berita", href: "/berita" },
-  { label: "Laporan", href: "/transparansi" },
+  { label: "Laporan", href: "/laporan" },
 ];
 
 // Nilai null berarti belum diverifikasi; UI menampilkan status "belum tersedia", bukan data pengganti.

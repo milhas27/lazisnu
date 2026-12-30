@@ -1,10 +1,5 @@
-import {
-  auditItems,
-  distributionHistory,
-  fundSummaries,
-  programDistributionSimulation,
-  summaryMetrics,
-} from "@/lib/transparency/data";
+import Link from "next/link";
+import { auditItems, distributionHistory, summaryMetrics } from "@/lib/transparency/data";
 import { SectionHeading } from "./SectionHeading";
 
 const PLACEHOLDER = "Data belum tersedia";
@@ -40,29 +35,17 @@ export function TransparencySection() {
         </ul>
 
         <div className="mt-10 rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
-          <h3 className="font-heading text-xl font-bold text-ink">Ringkasan Keuangan Oktober 2026</h3>
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="border-b border-line text-muted">
-                <tr>
-                  <th className="py-3 pr-4 font-semibold">Sumber dana</th>
-                  <th className="py-3 pr-4 font-semibold">Pemasukan</th>
-                  <th className="py-3 pr-4 font-semibold">Pengeluaran</th>
-                  <th className="py-3 font-semibold">Saldo</th>
-                </tr>
-              </thead>
-              <tbody>
-                {fundSummaries.map((fund) => (
-                  <tr key={fund.id} className="border-b border-line">
-                    <td className="py-3 pr-4 font-semibold text-ink">{fund.fund}</td>
-                    <td className="py-3 pr-4 text-ink">{fund.income}</td>
-                    <td className="py-3 pr-4 text-ink">{fund.expense}</td>
-                    <td className="py-3 text-ink">{fund.balance ?? PLACEHOLDER}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <h3 className="font-heading text-xl font-bold text-ink">Laporan Keuangan</h3>
+          <p className="mt-2 text-sm leading-6 text-muted">
+            Pemasukan, pengeluaran, saldo, dan arsip laporan bulanan tersedia di halaman Laporan
+            Keuangan.
+          </p>
+          <Link
+            href="/laporan"
+            className="mt-5 inline-flex rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark"
+          >
+            Buka Laporan Keuangan
+          </Link>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
@@ -96,31 +79,6 @@ export function TransparencySection() {
                 </table>
               </div>
             )}
-            <div className="mt-8">
-              <p className="text-sm font-semibold text-brand-dark">
-                Simulasi sementara, bukan data penyaluran resmi
-              </p>
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full min-w-[420px] text-left text-sm">
-                  <thead className="border-b border-line text-muted">
-                    <tr>
-                      <th className="py-3 pr-4 font-semibold">Program</th>
-                      <th className="py-3 pr-4 font-semibold">Nominal</th>
-                      <th className="py-3 font-semibold">Porsi</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {programDistributionSimulation.map((item) => (
-                      <tr key={item.id} className="border-b border-line">
-                        <td className="py-3 pr-4 font-semibold text-ink">{item.program}</td>
-                        <td className="py-3 pr-4 text-ink">{item.amount}</td>
-                        <td className="py-3 text-ink">{item.share}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
           </div>
 
           <div className="rounded-2xl border border-line bg-white p-6 shadow-sm md:p-8">
