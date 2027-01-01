@@ -1,4 +1,4 @@
-// Seluruh angka di berkas ini adalah data ilustrasi, bukan data keuangan resmi LAZISNU Pati.
+// Kategori diambil dari fondasi laporan. Nilai dan periode harus berasal dari database.
 
 export type CategoryId =
   | "ziswaf"
@@ -20,25 +20,25 @@ export const categories: ReportCategory[] = [
     id: "ziswaf",
     name: "Laporan ZISWAF",
     description: "Penghimpunan dan penyaluran zakat, infak, sedekah, dan wakaf.",
-    flow: { income: 40_000_000, expense: 28_000_000, color: "bg-brand" },
+    flow: null,
   },
   {
     id: "koin-mwc",
     name: "Laporan Koin MWC",
     description: "Rekap perolehan dan penggunaan Koin NU dari tingkat MWC.",
-    flow: { income: 25_000_000, expense: 17_000_000, color: "bg-accent" },
+    flow: null,
   },
   {
     id: "donasi-bencana",
     name: "Laporan Donasi Bencana",
     description: "Donasi kemanusiaan yang dihimpun dan disalurkan untuk korban bencana.",
-    flow: { income: 15_000_000, expense: 11_000_000, color: "bg-brand-edge" },
+    flow: null,
   },
   {
     id: "jual-beli-kaleng",
     name: "Laporan Jual Beli Kaleng",
     description: "Pemasukan dan biaya pengadaan kaleng infak.",
-    flow: { income: 5_000_000, expense: 3_500_000, color: "bg-muted" },
+    flow: null,
   },
   {
     id: "rekap-donatur",
@@ -63,10 +63,7 @@ export const monthNames = [
   "Desember",
 ];
 
-const coverage = [
-  { year: 2025, months: 12 },
-  { year: 2026, months: 9 },
-];
+const coverage: { year: number; months: number }[] = [];
 
 export const years = coverage.map((item) => item.year).reverse();
 
@@ -89,35 +86,18 @@ export function periodLabel({ year, month }: Pick<Period, "year" | "month">) {
   return `${monthNames[month - 1]} ${year}`;
 }
 
-const incomeFactors = [92, 96, 135, 150, 104, 100, 110, 98, 106, 101, 108, 120];
-const expenseFactors = [88, 90, 118, 160, 96, 102, 114, 100, 104, 98, 110, 125];
-
 export function categoryAmounts(categoryId: CategoryId, period: Period) {
-  const flow = categories.find((category) => category.id === categoryId)?.flow;
-  if (!flow) return { income: 0, expense: 0 };
-  return {
-    income: (flow.income * incomeFactors[period.month - 1]) / 100,
-    expense: (flow.expense * expenseFactors[period.month - 1]) / 100,
-  };
+  void categoryId;
+  void period;
+  return { income: 0, expense: 0 };
 }
 
 export function donorCount(period: Period) {
-  return Math.round((320 * incomeFactors[period.month - 1]) / 100);
+  void period;
+  return 0;
 }
 
-let runningBalance = 0;
-
-export const monthlyTotals = periods.map((period) => {
-  const totals = categories.reduce(
-    (sum, category) => {
-      const amounts = categoryAmounts(category.id, period);
-      return { income: sum.income + amounts.income, expense: sum.expense + amounts.expense };
-    },
-    { income: 0, expense: 0 },
-  );
-  runningBalance += totals.income - totals.expense;
-  return { ...period, ...totals, balance: runningBalance };
-});
+export const monthlyTotals: (Period & { income: number; expense: number; balance: number })[] = [];
 
 export type Report = {
   id: string;
@@ -127,17 +107,7 @@ export type Report = {
   href: string;
 };
 
-export const reports: Report[] = [...periods].reverse().flatMap((period) => {
-  const publishYear = period.month === 12 ? period.year + 1 : period.year;
-  const publishMonth = period.month === 12 ? 1 : period.month + 1;
-  return categories.map((category) => ({
-    id: `${category.id}-${period.id}`,
-    category,
-    period,
-    publishedAt: `5 ${periodLabel({ year: publishYear, month: publishMonth })}`,
-    href: `/laporan/${category.id}/${period.id}`,
-  }));
-});
+export const reports: Report[] = [];
 
 export type ReportDocument = {
   format: "PDF" | "Excel";

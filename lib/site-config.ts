@@ -1,3 +1,4 @@
+
 export type NavLink = {
   label: string;
   href: string;
@@ -16,7 +17,7 @@ export const siteConfig = {
   footerSubtitle: "PCNU Kabupaten Pati",
   description:
     "Pengelolaan amanah Zakat, Infak, dan Sedekah secara profesional, transparan, dan berlandaskan prinsip syariah untuk mengangkat harkat martabat mustahik di Kabupaten Pati.",
-  copyright: "© 2026 NU Care-LAZISNU Kabupaten Pati. All rights reserved.",
+  copyright: "© 2027 NU Care-LAZISNU Kabupaten Pati. All rights reserved.",
 };
 
 export const navigation: NavItem[] = [
