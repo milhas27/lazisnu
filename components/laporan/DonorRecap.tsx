@@ -392,6 +392,10 @@ export function DonorRecap({ dataset }: { dataset: DonorRecapDataset }) {
   const [direction, setDirection] = useState<SortDirection>("desc");
   const [page, setPage] = useState(1);
 
+  if (dataset.periods.length === 0) {
+    return <p className="rounded-2xl border border-dashed border-line bg-white p-8 text-center text-sm text-muted">Rekap donatur publik belum tersedia.</p>;
+  }
+
   const period = dataset.periods.find((item) => item.periodId === periodId) ?? dataset.periods[0];
 
   if (!period) {

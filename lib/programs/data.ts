@@ -1,28 +1,19 @@
-import {
-  ActivityIcon,
-  BookOpenIcon,
-  LeafIcon,
-  ShieldIcon,
-  UsersIcon,
-} from "@/components/ui/icons";
 export type Program = {
-  imageLabel: string;
+  slug: string;
   title: string;
-  icon: (props: { className?: string }) => React.ReactNode;
-  progress: number | null;
+  summary: string;
+  body: string;
+  imageUrl: string | null;
 };
 
-const programDefs = [
-  { title: "NU Care Cerdas", icon: BookOpenIcon },
-  { title: "NU Care Berdaya", icon: UsersIcon },
-  { title: "NU Care Sehat", icon: ActivityIcon },
-  { title: "NU Care Damai", icon: ShieldIcon },
-  { title: "NU Care Hijau", icon: LeafIcon },
-];
-
-export const programs: Program[] = programDefs.map(({ title, icon }, index) => ({
-  imageLabel: `Placeholder gambar program ${index + 1}`,
-  title,
-  icon,
-  progress: null,
-}));
+export async function getPublishedPrograms(limit = 50): Promise<Program[]> {
+  try {
+    const { createSupabaseServerClient } = await import("@/lib/supabase/server");
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.from("site_programs")
+      .select("slug, title, summary, body, image_url")
+      .eq("status", "published").order("sort_order", { ascending: true }).limit(limit);
+    if (error) return [];
+    return (data ?? []).map((row) => ({ slug: row.slug, title: row.title, summary: row.summary, body: row.body, imageUrl: row.image_url }));
+  } catch { return []; }
+}
