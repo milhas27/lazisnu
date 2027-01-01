@@ -1,3 +1,4 @@
+
 import { Suspense } from "react";
 import { HeroSection } from "@/components/home/HeroSection";
 import { NewsSection } from "@/components/home/NewsSection";
@@ -11,6 +12,7 @@ import {
   socialLinks,
 } from "@/lib/site-config";
 
+// Schema identitas organisasi
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -32,13 +34,35 @@ const organizationSchema = {
   ),
 };
 
+// Schema identitas website
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.lazisnupati.org/#website",
+  name: siteConfig.name,
+  alternateName: siteConfig.brandName,
+  url: "https://www.lazisnupati.org/",
+  publisher: {
+    "@id": "https://www.lazisnupati.org/#organization",
+  },
+};
+
 export default function HomePage() {
   return (
     <>
+      {/* Organization Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      {/* WebSite Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
         }}
       />
 
