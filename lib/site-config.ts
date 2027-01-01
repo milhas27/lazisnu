@@ -16,7 +16,7 @@ export const siteConfig = {
   headerSubtitle: "PCNU Kab. Pati",
   footerSubtitle: "PCNU Kabupaten Pati",
   description:
-    "Pengelolaan amanah Zakat, Infak, dan Sedekah secara profesional, transparan, dan berlandaskan prinsip syariah untuk mengangkat harkat martabat mustahik di Kabupaten Pati.",
+  "NU Care-LAZISNU Kabupaten Pati mengelola zakat, infak, dan sedekah (ZIS), serta menghadirkan program sosial, kemanusiaan, dan pemberdayaan masyarakat dengan pengelolaan yang transparan.",
   copyright: "© 2027 NU Care-LAZISNU Kabupaten Pati. All rights reserved.",
 };
 

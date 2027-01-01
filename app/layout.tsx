@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: siteConfig.name,
+    default: "NU Care-LAZISNU Kabupaten Pati | Zakat, Infak, Sedekah",
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
