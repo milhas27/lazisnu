@@ -7,7 +7,11 @@ import { ArrowRightIcon, GiftIcon, HeartIcon, WalletIcon } from "@/components/ui
 
 export const metadata: Metadata = {
   title: "Layanan ZISWAF",
-  description: "Ringkasan layanan Zakat, Infak, Sedekah, dan Wakaf di LAZISNU Kabupaten Pati.",
+  description:
+    "Ringkasan layanan Zakat, Infak, Sedekah, dan Wakaf di LAZISNU Kabupaten Pati.",
+  alternates: {
+    canonical: "/layanan-ziswaf",
+  },
 };
 
 const services = [

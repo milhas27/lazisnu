@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
@@ -22,6 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.lazisnupati.org"),
   title: {
     default: "NU Care-LAZISNU Kabupaten Pati | Zakat, Infak, Sedekah",
     template: `%s | ${siteConfig.name}`,
@@ -39,7 +41,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Suspense fallback={<div aria-hidden="true" className="h-16" />}>
           <SiteHeader />
         </Suspense>
+
         <main className="flex flex-1 flex-col">{children}</main>
+
         <Suspense fallback={null}>
           <SiteFooter />
         </Suspense>

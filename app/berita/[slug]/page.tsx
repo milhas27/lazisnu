@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -61,6 +62,7 @@ function getDisplayCategory(
   return getProgramLabel(article.labels ?? []) ?? article.category;
 }
 
+// Metadata SEO dinamis untuk setiap artikel berita.
 export async function generateMetadata({
   params,
 }: Props): Promise<Metadata> {
@@ -76,6 +78,9 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: {
+      canonical: `/berita/${article.slug}`,
+    },
     openGraph: {
       title: article.title,
       description: article.excerpt,

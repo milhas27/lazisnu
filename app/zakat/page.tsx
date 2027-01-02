@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Kalkulator Zakat",
   description:
     "Hitung berbagai jenis zakat berdasarkan nisab, kadar, dan ketentuan masing-masing.",
+  alternates: {
+    canonical: "/zakat",
+  },
 };
 
 async function ZakatContent() {

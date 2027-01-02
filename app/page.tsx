@@ -1,4 +1,5 @@
 
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { HeroSection } from "@/components/home/HeroSection";
 import { NewsSection } from "@/components/home/NewsSection";
@@ -11,6 +12,13 @@ import {
   organizationContact,
   socialLinks,
 } from "@/lib/site-config";
+
+// Canonical URL halaman utama
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 // Schema identitas organisasi
 const organizationSchema = {

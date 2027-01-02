@@ -13,8 +13,10 @@ export const instant = false;
 export const metadata: Metadata = {
   title: "Laporan Keuangan",
   description: "Laporan keuangan publik NU CARE-LAZISNU Kabupaten Pati.",
+  alternates: {
+    canonical: "/laporan",
+  },
 };
-
 type ReportRow = {
   id: string;
   title: string;

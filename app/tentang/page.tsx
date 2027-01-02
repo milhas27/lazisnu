@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Tentang Kami",
   description:
     "Profil, visi misi, sejarah, dan struktur organisasi NU Care-LAZISNU Kabupaten Pati.",
+  alternates: {
+    canonical: "/tentang",
+  },
 };
 
 const PLACEHOLDER = "Menunggu data resmi";

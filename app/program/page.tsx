@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "Program",
   description:
     "Layanan ibadah dan program unggulan NU CARE-LAZISNU Kabupaten Pati.",
+  alternates: {
+    canonical: "/program",
+  },
 };
 
 const worshipServices = [
