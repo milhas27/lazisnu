@@ -4,7 +4,11 @@ import { TransparencySection } from "@/components/home/TransparencySection";
 
 export const metadata: Metadata = {
   title: "Transparansi",
-  description: "Ringkasan penyaluran, distribusi asnaf, riwayat, laporan, dan status audit LAZISNU Kabupaten Pati.",
+  description:
+    "Informasi transparansi dan akuntabilitas pengelolaan dana NU CARE-LAZISNU Kabupaten Pati.",
+  alternates: {
+    canonical: "/transparansi",
+  },
 };
 
 export default function TransparansiPage() {

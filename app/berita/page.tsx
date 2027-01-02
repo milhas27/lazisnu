@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Berita & Dokumentasi",
   description:
     "Berita, informasi, dan dokumentasi kegiatan NU CARE–LAZISNU Kabupaten Pati.",
+  alternates: {
+    canonical: "/berita",
+  },
 };
 
 function NewsHero() {
